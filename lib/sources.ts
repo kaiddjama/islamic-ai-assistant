@@ -32,6 +32,8 @@ export interface ArabeImprime {
   debut: number; // position de la marque [arabe] dans le texte
   page: number; // page imprimée
   image: string; // chemin public de l'image, ex : /arabe/al-qawlou-l-jaliyy/p7-1.png
+  /** Référence du verset (ex : « Qour'an, Ach-Choura 42:11 »), seulement si Kaid l'a validée. */
+  reference?: string;
 }
 
 export const MARQUE_ARABE = "[arabe]";
@@ -40,7 +42,12 @@ export const MARQUE_ARABE = "[arabe]";
  * Relie chaque marque [arabe] à son image. La carte (fichier <source>.arabe.json, écrit par
  * scripts/images-arabe.py) donne, page par page et dans l'ordre, l'image de chaque marque.
  */
-export function attacherArabe(passages: Passage[], carte: Record<string, string[]>, slug: string): void {
+export function attacherArabe(
+  passages: Passage[],
+  carte: Record<string, string[]>,
+  slug: string,
+  references: Record<string, string> = {},
+): void {
   const rang: Record<number, number> = {};
   for (const p of passages) {
     const liste: ArabeImprime[] = [];
@@ -51,7 +58,11 @@ export function attacherArabe(passages: Passage[], carte: Record<string, string[
         const k = rang[page] ?? 0;
         rang[page] = k + 1;
         const nom = carte[String(page)]?.[k];
-        if (nom) liste.push({ debut: i, page, image: `/arabe/${slug}/${nom}` });
+        if (nom) {
+          const a: ArabeImprime = { debut: i, page, image: `/arabe/${slug}/${nom}` };
+          if (references[nom]) a.reference = references[nom];
+          liste.push(a);
+        }
       }
       i = p.texte.indexOf(MARQUE_ARABE, i + MARQUE_ARABE.length);
     }
@@ -175,7 +186,10 @@ export function loadPassages(dir: string = SOURCES_DIR): Passage[] {
     };
     const passages = splitIntoPassages(body, source, slug);
     const carteArabe = path.join(/*turbopackIgnore: true*/ dir, `${slug}.arabe.json`);
-    if (fs.existsSync(carteArabe)) attacherArabe(passages, JSON.parse(fs.readFileSync(carteArabe, "utf8")), slug);
+    // Références des versets validées par Kaid (fichier <source>.references.json, image -> référence).
+    const fichierRefs = path.join(/*turbopackIgnore: true*/ dir, `${slug}.references.json`);
+    const refs = fs.existsSync(fichierRefs) ? JSON.parse(fs.readFileSync(fichierRefs, "utf8")) : {};
+    if (fs.existsSync(carteArabe)) attacherArabe(passages, JSON.parse(fs.readFileSync(carteArabe, "utf8")), slug, refs);
     all.push(...passages);
   }
 

@@ -7,7 +7,7 @@ type Citation = {
   extrait: string;
   label: string;
   pages?: number[];
-  arabe?: { image: string; page: number }[]; // arabe imprimé, en image découpée du livre
+  arabe?: { image: string; page: number; reference?: string }[]; // arabe imprimé, en image découpée du livre
 };
 type Mesure = { modele: string; nom: string; secondes: number; cout_dollars: number | null };
 
@@ -195,7 +195,10 @@ export default function Home() {
                             <figure key={a.image} className="arabe">
                               {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img src={a.image} alt={`Texte arabe imprimé dans le livre, page ${a.page}`} loading="lazy" />
-                              <figcaption>Arabe tel qu&apos;imprimé dans le livre, p. {a.page}</figcaption>
+                              <figcaption>
+                                Arabe tel qu&apos;imprimé dans le livre, p. {a.page}
+                                {a.reference && ` — ${a.reference}`}
+                              </figcaption>
                             </figure>
                           ))}
                           <cite>
