@@ -29,3 +29,5 @@ Source consultée : sunnah.com (10/12/2026). L'arabe du livre a été lu sur l'i
 ## Question pour Kaid
 
 Pour les 3 hadiths du point 2, quel arabe montrer dans l'application ?
+
+**Réglé par Kaid (10/12/2026) : l'arabe du livre**, exactement comme imprimé (lu sur la page), avec le recueil que le livre cite. Le texte du recueil n'est pas affiché à la place.
