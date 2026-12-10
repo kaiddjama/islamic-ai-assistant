@@ -58,6 +58,7 @@ parole de ^Ata' (p. 132). Les hadiths sont traités à part.
    **Réglé par Kaid (10/12/2026) : seulement l'extrait cité par le livre**, avec la référence sourate:verset.
 2. P. 3 : la Basmala d'ouverture du livre doit-elle être présentée comme le verset 1:1, ou simplement comme
    « Bismil-Lahir-Rahmanir-Rahim » sans référence ?
+   **Réglé par Kaid (10/12/2026) : avec la référence « Al-Fatihah 1:1 ».**
 3. P. 90 et p. 128 : le livre ne donne pas la référence. Peut-on afficher « 74:21 » et « 2:275 » ? Et p. 128,
    montrer l'arabe tel qu'écrit dans le livre (الرِّبَا) ou tel qu'écrit dans le Mushaf (ٱلرِّبَوٰا۟) ?
 4. P. 81 : garder les mots أَنْعَمْتَ et الَّذِينَ tels que le livre les écrit, sans référence de verset ?
