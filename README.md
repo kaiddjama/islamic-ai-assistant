@@ -51,9 +51,19 @@ npm run dev                  # http://localhost:3000
 
 ## Mise en ligne sur Vercel
 
-1. Importer ce dépôt GitHub dans Vercel (vercel.com → « Add New Project »).
-2. Dans *Settings → Environment Variables*, ajouter `ANTHROPIC_API_KEY` (et éventuellement `CLAUDE_MODEL`).
-3. Déployer. Chaque modification poussée sur GitHub redéploie automatiquement.
+L'application n'est **pas ouverte au public** : c'est un test privé, tant que les questions de la partie A
+(`docs/questions-pour-kaid.md`) n'ont pas toutes une réponse.
+
+1. Le projet Vercel est relié à ce dépôt GitHub : chaque modification poussée sur `main` redéploie automatiquement.
+2. **Protection** : dans *Settings → Deployment Protection*, « Vercel Authentication » doit être réglé sur
+   **All Deployments**. Seule une personne connectée au compte Vercel du projet peut alors ouvrir l'application.
+   Ne pas changer ce réglage avant la décision d'ouvrir au public.
+3. **Clé API** : dans *Settings → Environment Variables*, le propriétaire ajoute lui-même `ANTHROPIC_API_KEY`
+   (type « Sensitive », environnement Production). La clé ne doit jamais être écrite dans une conversation,
+   un fichier du dépôt ou un message. Après l'ajout, il faut redéployer (*Deployments → … → Redeploy*).
+4. **Dépense** : chaque question envoie le livre entier à Claude. Fixer une limite de dépense mensuelle dans la
+   console Anthropic (réglages de facturation, limites de dépense). L'application n'a pas encore de limite du
+   nombre de questions par jour : c'est à ajouter avant toute ouverture au public.
 
 ## Organisation du code
 

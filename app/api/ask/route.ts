@@ -3,7 +3,9 @@ import { answerQuestion } from "@/lib/answer";
 import { JE_NE_SAIS_PAS } from "@/lib/verify";
 
 export const runtime = "nodejs";
-export const maxDuration = 60;
+// Le livre entier est envoyé à Claude à chaque question : la réponse peut prendre plus d'une minute.
+// 300 secondes est le maximum autorisé par Vercel sur l'offre gratuite (Hobby).
+export const maxDuration = 300;
 
 const MAX_QUESTION_CHARS = 1000;
 
