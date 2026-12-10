@@ -10,7 +10,7 @@ type Message =
       role: "assistant";
       time: string;
       pending?: boolean;
-      statut?: "repondu" | "inconnu" | "enseignement";
+      statut?: "repondu" | "inconnu" | "enseignement" | "precision";
       reponse?: string;
       citations?: Citation[];
       erreur?: string;
@@ -49,13 +49,21 @@ export default function Home() {
       { id: userId, role: "user", text: q, time: heure() },
       { id: botId, role: "assistant", time: heure(), pending: true },
     ]);
+    // La conversation précédente sert seulement à comprendre une question de suite (« et pour la femme ? »).
+    const historique: { question: string; reponse: string }[] = [];
+    for (let i = 0; i + 1 < messages.length; i++) {
+      const a = messages[i];
+      const b = messages[i + 1];
+      if (a.role === "user" && b.role === "assistant" && b.reponse) {
+        historique.push({ question: a.text, reponse: b.reponse });
+      }
+    }
     let update: Partial<Extract<Message, { role: "assistant" }>>;
     try {
-      // Chaque question est traitée seule : l'assistant ne s'appuie pas sur les messages précédents.
       const res = await fetch("/api/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: q }),
+        body: JSON.stringify({ question: q, historique }),
       });
       const data = await res.json();
       update = res.ok ? data : { erreur: data.erreur ?? "Une erreur est survenue." };
@@ -79,8 +87,18 @@ export default function Home() {
   return (
     <div className="chat">
       <header className="top">
-        <div className="title">Questions sur l&apos;islam</div>
-        <div className="status">Passerelle vers un savant · réponses tirées du livre</div>
+        <div>
+          <div className="title">Questions sur l&apos;islam</div>
+          <div className="status">Passerelle vers un savant · réponses tirées du livre</div>
+        </div>
+        <button
+          type="button"
+          className="reset"
+          onClick={() => setMessages([])}
+          disabled={loading || messages.length === 0}
+        >
+          Nouvelle conversation
+        </button>
       </header>
 
       <div className="thread">

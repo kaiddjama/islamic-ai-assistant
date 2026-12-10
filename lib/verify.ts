@@ -11,13 +11,21 @@ export const JE_NE_SAIS_PAS = "Je ne sais pas, demandez à un savant.";
 export const PAS_D_ENSEIGNEMENT =
   "Cet assistant n'enseigne pas. Posez une question précise, ou adressez-vous à un savant pour apprendre ce sujet.";
 
+/**
+ * Réponse fixe quand une question de suite (« et pour la femme ? ») ne dit pas clairement à quoi elle se rapporte.
+ * Décision de Kaid (10 déc. 2026) : le chat se souvient de la conversation ; mais au moindre doute
+ * l'assistant demande de reformuler au lieu de deviner.
+ */
+export const PRECISION_NECESSAIRE =
+  "Je ne suis pas sûr de comprendre à quoi se rapporte votre question. Pouvez-vous l'écrire en entier, en reprenant le sujet ?";
+
 export interface Citation {
   passage_id: string;
   extrait: string;
 }
 
 export interface ModelAnswer {
-  statut: "repondu" | "inconnu" | "enseignement";
+  statut: "repondu" | "inconnu" | "enseignement" | "precision";
   reponse: string;
   citations: Citation[];
 }
@@ -30,7 +38,8 @@ export interface VerifiedCitation extends Citation {
 export type VerifiedAnswer =
   | { statut: "repondu"; reponse: string; citations: VerifiedCitation[] }
   | { statut: "inconnu"; reponse: string; raison: string }
-  | { statut: "enseignement"; reponse: string };
+  | { statut: "enseignement"; reponse: string }
+  | { statut: "precision"; reponse: string };
 
 const MIN_EXTRAIT_CHARS = 15;
 
@@ -78,6 +87,7 @@ export function verifyAnswer(
   if (!answer) return unknown("réponse illisible");
   // Demande de cours ou de leçon : jamais de texte libre du modèle, seulement la phrase fixe.
   if (answer.statut === "enseignement") return { statut: "enseignement", reponse: PAS_D_ENSEIGNEMENT };
+  if (answer.statut === "precision") return { statut: "precision", reponse: PRECISION_NECESSAIRE };
   if (answer.statut !== "repondu") return unknown("le modèle n'a pas trouvé de source");
   if (!answer.reponse?.trim()) return unknown("réponse vide");
   if (!answer.citations?.length) return unknown("aucune citation");

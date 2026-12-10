@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { answerQuestion } from "@/lib/answer";
+import { answerQuestion, MAX_ECHANGES, type Echange } from "@/lib/answer";
 import { JE_NE_SAIS_PAS } from "@/lib/verify";
 
 export const runtime = "nodejs";
@@ -17,7 +17,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ erreur: "Requête invalide." }, { status: 400 });
   }
 
-  const { question } = (body ?? {}) as { question?: unknown };
+  const { question, historique } = (body ?? {}) as { question?: unknown; historique?: unknown };
   if (typeof question !== "string" || !question.trim()) {
     return NextResponse.json({ erreur: "Merci d'écrire une question." }, { status: 400 });
   }
@@ -28,8 +28,19 @@ export async function POST(req: Request) {
     );
   }
 
+  // Les échanges précédents (facultatifs) : on garde seulement des paires de textes courts.
+  const echanges: Echange[] = Array.isArray(historique)
+    ? historique
+        .filter(
+          (e): e is Echange =>
+            !!e && typeof e === "object" && typeof e.question === "string" && typeof e.reponse === "string",
+        )
+        .slice(-MAX_ECHANGES)
+        .map((e) => ({ question: e.question.slice(0, MAX_QUESTION_CHARS), reponse: e.reponse.slice(0, 3000) }))
+    : [];
+
   try {
-    const result = await answerQuestion(question.trim());
+    const result = await answerQuestion(question.trim(), echanges);
     if (result.statut === "inconnu") {
       // La raison technique est gardée dans les journaux du serveur, pas montrée au public.
       console.info("[inconnu]", result.raison);

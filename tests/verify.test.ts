@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { selectPassages } from "../lib/search";
 import { parseFrontMatter, splitIntoPassages, type Passage } from "../lib/sources";
-import { JE_NE_SAIS_PAS, PAS_D_ENSEIGNEMENT, verifyAnswer } from "../lib/verify";
+import { formatConversation } from "../lib/answer";
+import { JE_NE_SAIS_PAS, PAS_D_ENSEIGNEMENT, PRECISION_NECESSAIRE, verifyAnswer } from "../lib/verify";
 
 // Textes neutres : les tests vérifient la mécanique, pas un contenu religieux.
 const source = { fichier: "test.md", titre: "Livre de test", auteur: "Auteur", reference: "Éd. 2020" };
@@ -88,6 +89,29 @@ describe("verifyAnswer", () => {
       label,
     );
     expect(r).toEqual({ statut: "enseignement", reponse: PAS_D_ENSEIGNEMENT });
+  });
+
+  it("ne devine pas une question de suite peu claire : demande de reformuler, sans texte du modèle", () => {
+    const r = verifyAnswer(
+      {
+        statut: "precision",
+        reponse: "Je suppose que vous parlez de…",
+        citations: [{ passage_id: "test#1", extrait: "La première règle du chapitre A dit ceci" }],
+      },
+      passages,
+      label,
+    );
+    expect(r).toEqual({ statut: "precision", reponse: PRECISION_NECESSAIRE });
+  });
+});
+
+describe("formatConversation", () => {
+  it("met les échanges précédents dans une balise à part, échappée, et rien quand il n'y en a pas", () => {
+    expect(formatConversation([])).toBe("");
+    const t = formatConversation([{ question: "Q <1>", reponse: "R & 1" }]);
+    expect(t).toContain("<conversation>");
+    expect(t).toContain("Q &lt;1&gt;");
+    expect(t).toContain("R &amp; 1");
   });
 });
 

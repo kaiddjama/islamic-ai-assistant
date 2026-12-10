@@ -9,7 +9,7 @@ import { unknown, verifyAnswer, type VerifiedAnswer } from "./verify";
 const MODEL = process.env.CLAUDE_MODEL || "claude-opus-5-5";
 
 const AnswerSchema = z.object({
-  statut: z.enum(["repondu", "inconnu", "enseignement"]),
+  statut: z.enum(["repondu", "inconnu", "enseignement", "precision"]),
   reponse: z.string(),
   citations: z.array(z.object({ passage_id: z.string(), extrait: z.string() })),
 });
@@ -33,11 +33,31 @@ export function formatSources(passages: Passage[]): string {
   return `<sources>\n${blocks.join("\n")}\n</sources>`;
 }
 
-export async function answerQuestion(question: string): Promise<VerifiedAnswer> {
+/** Un échange précédent de la conversation, tel qu'il a été affiché. */
+export interface Echange {
+  question: string;
+  reponse: string;
+}
+
+/** Nombre maximum d'échanges précédents envoyés avec une nouvelle question. */
+export const MAX_ECHANGES = 6;
+
+export function formatConversation(historique: Echange[]): string {
+  if (historique.length === 0) return "";
+  const lignes = historique.map(
+    (e) =>
+      `<echange>\n<question>${escapeXml(e.question)}</question>\n<reponse_affichee>${escapeXml(e.reponse)}</reponse_affichee>\n</echange>`,
+  );
+  return `<conversation>\n${lignes.join("\n")}\n</conversation>\n\n`;
+}
+
+export async function answerQuestion(question: string, historique: Echange[] = []): Promise<VerifiedAnswer> {
   const all = loadPassages();
   if (all.length === 0) return unknown("aucune source n'a encore été ajoutée");
 
-  const passages = selectPassages(question, all);
+  const recent = historique.slice(-MAX_ECHANGES);
+  // Pour un très grand corpus, la recherche tient compte aussi des questions précédentes.
+  const passages = selectPassages([...recent.map((e) => e.question), question].join("\n"), all);
   if (passages.length === 0) return unknown("aucun passage en lien avec la question");
 
   const response = await getClient().messages.parse({
@@ -55,7 +75,7 @@ export async function answerQuestion(question: string): Promise<VerifiedAnswer> 
           { type: "text", text: formatSources(passages), cache_control: { type: "ephemeral" } },
           {
             type: "text",
-            text: `${QUESTION_INSTRUCTION}\n\n<question>\n${escapeXml(question)}\n</question>`,
+            text: `${formatConversation(recent)}${QUESTION_INSTRUCTION}\n\n<question>\n${escapeXml(question)}\n</question>`,
           },
         ],
       },
