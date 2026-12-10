@@ -62,6 +62,20 @@ lib/sources.ts        Lecture et découpage des sources
 lib/search.ts         Choix des passages envoyés à Claude
 lib/answer.ts         Appel à Claude
 lib/verify.ts         Vérification des citations (le garde-fou)
-sources/              Les ressources fournies (vide pour l'instant)
+sources/              Les ressources fournies (aujourd'hui : Al Qawlou l-Jaliyy, pages 3 à 183)
+connaissance/         Carte de chaque livre : plan, index des termes, renvois écrits dans le livre
+docs/                 Rapport de conversion, règles de conduite, questions pour Kaid
+scripts/              Outils : contrôle des sources, carte du livre, vérification des citations
 tests/                Tests automatiques
 ```
+
+## Vérifier les documents
+
+```
+python3 scripts/carte.py                 # refait le plan et l'index des termes
+python3 scripts/verifier-citations.py    # vérifie chaque citation des documents contre le livre
+npm test                                 # refait le même contrôle avec le code de l'application
+```
+
+Règle du projet : aucun lien entre deux passages n'est ajouté par déduction. Quand un point du livre n'est pas
+clair, il est noté dans `docs/questions-pour-kaid.md` et l'assistant répond « Je ne sais pas, demandez à un savant. »

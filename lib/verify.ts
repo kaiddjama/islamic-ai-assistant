@@ -1,4 +1,4 @@
-import type { Passage } from "./sources";
+import { pagesForRange, type Passage } from "./sources";
 
 /** Réponse obligatoire quand aucune source ne couvre la question. */
 export const JE_NE_SAIS_PAS = "Je ne sais pas, demandez à un savant.";
@@ -16,6 +16,7 @@ export interface ModelAnswer {
 
 export interface VerifiedCitation extends Citation {
   label: string;
+  pages: number[]; // page(s) imprimée(s) du livre où se trouve l'extrait
 }
 
 export type VerifiedAnswer =
@@ -24,16 +25,31 @@ export type VerifiedAnswer =
 
 const MIN_EXTRAIT_CHARS = 15;
 
-/** Compare deux textes en ignorant majuscules, espaces multiples et variantes d'apostrophes/guillemets. */
+/**
+ * Version "souple" d'un texte pour la comparaison : ignore majuscules, espaces et
+ * variantes d'apostrophes/guillemets. Renvoie aussi, pour chaque caractère gardé,
+ * sa position dans le texte d'origine (pour retrouver la page).
+ */
+export function looseWithMap(s: string): { text: string; map: number[] } {
+  let text = "";
+  const map: number[] = [];
+  for (let i = 0; i < s.length; i++) {
+    let ch = s[i].toLowerCase();
+    if (/\s/.test(ch)) continue; // les espaces sont ignorés
+    if (/[\u2018\u2019\u02bc`´]/.test(ch)) ch = "'";
+    else if (/[\u201c\u201d«»]/.test(ch)) ch = '"';
+    else if (/[\u2013\u2014]/.test(ch)) ch = "-";
+    else if (ch === "\u2026") ch = "...";
+    for (const c of ch) {
+      text += c;
+      map.push(i);
+    }
+  }
+  return { text, map };
+}
+
 export function looseText(s: string): string {
-  return s
-    .toLowerCase()
-    .replace(/[‘’ʼ`´]/g, "'")
-    .replace(/[“”«»]/g, '"')
-    .replace(/[–—]/g, "-")
-    .replace(/…/g, "...")
-    .replace(/\s+/g, " ")
-    .trim();
+  return looseWithMap(s).text;
 }
 
 export function unknown(raison: string): VerifiedAnswer {
@@ -63,10 +79,19 @@ export function verifyAnswer(
     if (!passage) return unknown(`passage inconnu : ${c.passage_id}`);
     const extrait = c.extrait?.trim() ?? "";
     if (extrait.length < MIN_EXTRAIT_CHARS) return unknown(`extrait trop court : ${c.passage_id}`);
-    if (!looseText(passage.texte).includes(looseText(extrait))) {
-      return unknown(`extrait introuvable mot pour mot dans ${c.passage_id}`);
-    }
-    verified.push({ passage_id: c.passage_id, extrait, label: labelOf(passage) });
+    const hay = looseWithMap(passage.texte);
+    const needle = looseText(extrait);
+    const at = hay.text.indexOf(needle);
+    if (at < 0) return unknown(`extrait introuvable mot pour mot dans ${c.passage_id}`);
+    const start = hay.map[at];
+    const end = hay.map[at + needle.length - 1] + 1;
+    // On affiche le texte du livre lui-même (pas la copie du modèle), avec sa page.
+    verified.push({
+      passage_id: c.passage_id,
+      extrait: passage.texte.slice(start, end),
+      label: labelOf(passage),
+      pages: pagesForRange(passage, start, end),
+    });
   }
 
   return { statut: "repondu", reponse: answer.reponse.trim(), citations: verified };

@@ -17,7 +17,43 @@ export interface Passage {
   id: string; // ex : "fiqh-shafii#12"
   source: SourceMeta;
   section?: string; // titre de la section (## ...)
-  texte: string;
+  texte: string; // texte propre, sans les marqueurs de page
+  /** Morceaux du texte avec leur page imprimée (marqueurs [[p. N]] du fichier source). */
+  pages?: { page: number; debut: number }[];
+}
+
+const PAGE_MARKER = /\s*\[\[p\. (\d+)\]\]\s*/g;
+
+/** Retire les marqueurs [[p. N]] et note à quel endroit du texte commence chaque page. */
+export function extractPages(raw: string, pageAtStart?: number): { texte: string; pages: { page: number; debut: number }[]; lastPage?: number } {
+  const pages: { page: number; debut: number }[] = [];
+  if (pageAtStart !== undefined) pages.push({ page: pageAtStart, debut: 0 });
+  let texte = "";
+  let last = 0;
+  let current = pageAtStart;
+  for (const m of raw.matchAll(PAGE_MARKER)) {
+    const before = raw.slice(last, m.index);
+    texte += before;
+    // un marqueur au milieu d'une phrase remplace un espace
+    if (texte.length > 0 && !/\s$/.test(texte)) texte += " ";
+    current = Number(m[1]);
+    if (pages.length && pages[pages.length - 1].debut === texte.length) pages[pages.length - 1].page = current;
+    else pages.push({ page: current, debut: texte.length });
+    last = m.index + m[0].length;
+  }
+  texte += raw.slice(last);
+  return { texte: texte.trim(), pages, lastPage: current };
+}
+
+/** Page(s) imprimée(s) couvrant l'intervalle [start, end) du texte d'un passage. */
+export function pagesForRange(p: Passage, start: number, end: number): number[] {
+  if (!p.pages?.length) return [];
+  const out: number[] = [];
+  p.pages.forEach((seg, i) => {
+    const segEnd = i + 1 < p.pages!.length ? p.pages![i + 1].debut : Infinity;
+    if (seg.debut < end && segEnd > start && !out.includes(seg.page)) out.push(seg.page);
+  });
+  return out;
 }
 
 const SOURCES_DIR = path.join(process.cwd(), "sources");
@@ -39,13 +75,20 @@ export function parseFrontMatter(raw: string): { meta: Record<string, string>; b
 export function splitIntoPassages(body: string, source: SourceMeta, slug: string): Passage[] {
   const passages: Passage[] = [];
   let section: string | undefined;
-  let buffer: string[] = [];
   let n = 0;
 
+  let buffer: string[] = [];
+  let currentPage: number | undefined;
+  let pageAtBufferStart: number | undefined;
+
   const flush = () => {
-    const texte = buffer.join("\n\n").trim();
-    if (texte) passages.push({ id: `${slug}#${++n}`, source, section, texte });
+    const raw = buffer.join("\n\n").trim();
+    if (raw) {
+      const { texte, pages } = extractPages(raw, pageAtBufferStart);
+      if (texte) passages.push({ id: `${slug}#${++n}`, source, section, texte, ...(pages.length ? { pages } : {}) });
+    }
     buffer = [];
+    pageAtBufferStart = currentPage;
   };
 
   for (const block of body.split(/\r?\n\s*\r?\n/)) {
@@ -60,6 +103,8 @@ export function splitIntoPassages(body: string, source: SourceMeta, slug: string
     const currentLength = buffer.join("\n\n").length;
     if (currentLength > 0 && currentLength + trimmed.length > MAX_PASSAGE_CHARS) flush();
     buffer.push(trimmed);
+    const marks = [...trimmed.matchAll(PAGE_MARKER)];
+    if (marks.length) currentPage = Number(marks[marks.length - 1][1]);
   }
   flush();
   return passages;

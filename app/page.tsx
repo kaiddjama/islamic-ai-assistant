@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-type Citation = { passage_id: string; extrait: string; label: string };
+type Citation = { passage_id: string; extrait: string; label: string; pages?: number[] };
 type Entry = {
   question: string;
   mode: "question" | "apprendre";
@@ -86,7 +86,10 @@ export default function Home() {
                   {entry.citations.map((c, j) => (
                     <li key={j}>
                       <blockquote>« {c.extrait} »</blockquote>
-                      <cite>{c.label}</cite>
+                      <cite>
+                        {c.label}
+                        {c.pages && c.pages.length > 0 && ` — p. ${c.pages.join("-")}`}
+                      </cite>
                     </li>
                   ))}
                 </ol>

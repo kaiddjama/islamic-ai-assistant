@@ -93,3 +93,19 @@ describe("sources", () => {
     expect(selectPassages("n'importe quoi", passages)).toHaveLength(2);
   });
 });
+
+describe("pages", () => {
+  it("retire les marqueurs de page et retrouve la page d'un extrait", () => {
+    const body = "## Chapitre\n\n[[p. 12]] Début de la page douze, la phrase continue [[p. 13]] sur la page treize ici.\n\nAutre paragraphe de la page treize.";
+    const ps = splitIntoPassages(body, { fichier: "x.md", titre: "T" }, "x");
+    expect(ps).toHaveLength(1);
+    expect(ps[0].texte).not.toContain("[[");
+    const label = () => "T";
+    const one = verifyAnswer({ statut: "repondu", reponse: "R.", citations: [{ passage_id: "x#1", extrait: "Début de la page douze" }] }, ps, label);
+    expect(one.statut === "repondu" && one.citations[0].pages).toEqual([12]);
+    const both = verifyAnswer({ statut: "repondu", reponse: "R.", citations: [{ passage_id: "x#1", extrait: "la phrase continue sur la page treize" }] }, ps, label);
+    expect(both.statut === "repondu" && both.citations[0].pages).toEqual([12, 13]);
+    const next = verifyAnswer({ statut: "repondu", reponse: "R.", citations: [{ passage_id: "x#1", extrait: "Autre paragraphe de la page treize" }] }, ps, label);
+    expect(next.statut === "repondu" && next.citations[0].pages).toEqual([13]);
+  });
+});

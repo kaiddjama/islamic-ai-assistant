@@ -1,0 +1,136 @@
+# Questions pour Kaid — « Al Qawlou l-Jaliyy »
+
+Règle suivie : quand quelque chose n'est pas clair, je pose la question, je ne déduis rien.
+Les citations sont vérifiées par programme (mot pour mot, à la page indiquée).
+
+Pour répondre vite : tu peux écrire le numéro et ta réponse, par exemple « A3 : renvoyer vers un savant ».
+
+## A. Décisions à prendre avant toute mise en ligne
+
+**A1. Transmission auprès d'un savant.** Le livre demande d'apprendre « par transmission » :
+
+> en le prenant par transmission et en l’étudiant et en en révisant les diverses questions jusqu’à les mémoriser — p. 5
+
+> et par transmission orale (auprès d’un savant scrupuleux et pieux) — p. 141
+
+Une application qui enseigne ce livre au public par écrit est-elle acceptable ? As-tu l'accord d'un savant pour ce
+projet ? Veux-tu que l'application affiche en permanence un message du type « Cette application ne remplace pas
+l'apprentissage auprès d'un savant » ? (Le texte exact du message serait à valider par toi.)
+
+**A2. Autorisation de l'éditeur.** Le livre est publié par DARUL-MASHARI^ (Beyrouth, 2012). L'application affiche
+des extraits du livre et envoie son texte au service Claude à chaque question. As-tu l'autorisation de l'éditeur ou
+de l'association pour cet usage ? Je n'ai pas trouvé de passage du livre qui parle de ce cas précis, je ne peux donc
+pas dire ce que le livre en dit : c'est une étape à vérifier de ton côté.
+
+**A3. Sujets sensibles.** Le livre contient des jugements que l'assistant, tel qu'il est réglé aujourd'hui,
+répéterait au public si on lui pose la question :
+
+- les jugements de l'apostat (p. 42–44) et la longue liste des paroles et actes de mécréance (p. 25–41) ;
+- des personnes ou groupes nommés comme ayant contredit la vérité : Ibn Taymiyah (p. 11 et 30), les mou^tazilah
+  (p. 13), Sayyid Sabiq (p. 28), Sayyid Qoutb et Al-Hallaj (p. 151).
+
+Que doit faire l'assistant sur ces sujets ? Trois choix possibles :
+(a) répondre comme pour le reste, avec les citations du livre ;
+(b) répondre avec les citations, et ajouter toujours « demandez à un savant pour votre cas » ;
+(c) répondre « Je ne sais pas, demandez à un savant. »
+Je ne choisis pas à ta place.
+
+**A4. Auteur à afficher.** Les pages du livre ne nomment pas l'auteur du commentaire. La page de titre nomme la
+« Section des Recherches et des Etudes Islamiques de l’Association des Projets de Bienfaisance Islamiques », et le
+texte d'origine est attribué ainsi :
+
+> (Nous l’avons intitulé : L’Abrégé de ^Abdou l-Lahi l-Harariyy rassemblant la Connaissance Indispenable de la Religion) — p. 5
+
+Sous chaque citation, l'application affiche aujourd'hui le titre, la Section comme auteur, l'édition 2012 et la
+page. Est-ce correct ?
+
+**A5. Texte arabe.** Les passages en écriture arabe (versets, hadiths, noms) n'ont pas pu être lus de façon sûre
+dans le PDF (les polices arabes du fichier ne donnent pas les vraies lettres). Je les ai remplacés par la marque
+`[arabe]` et j'ai gardé la transcription en lettres latines et la traduction française du livre. Trois choix :
+(a) rester ainsi ; (b) tu me fournis le texte du livre dans un fichier où l'arabe est lisible (Word par exemple) ;
+(c) on laisse l'arabe de côté définitivement. Je ne recopie pas l'arabe « de mémoire » : ce serait inventer.
+
+**A6. Images, sons, questions des utilisateurs.** Par précaution, l'application n'a aucune image d'être vivant,
+aucun son, et ne garde pas les questions des utilisateurs (détail et passages dans `regles-de-conduite.md`,
+partie 2). Tu confirmes ?
+
+**A7. Relecture par un savant.** Avant d'ouvrir au public, il faudrait une liste de questions test (30 à 50) dont
+les réponses de l'assistant sont relues par toi ou par un savant. Qui fera cette relecture ?
+
+## B. Points du texte qui ne sont pas clairs (je n'ai rien deviné)
+
+**B1. Dix ans (p. 112).** Le livre renvoie au « chapitre de la prière », mais je n'y trouve que sept ans :
+
+> et de les corriger s’ils l’abandonnent à partir de dix ans lunaires comme on l’a vu dans le chapitre de la prière. — p. 112
+
+> quand ils atteignent (l’âge de sept ans lunaires) — p. 52
+
+Les mots « dix ans » n'apparaissent qu'à la page 112. Si un utilisateur demande à quel âge corriger l'enfant qui
+délaisse la prière, que doit répondre l'assistant ?
+
+**B2. Phrase inachevée (p. 143–144).** Cette phrase n'a pas de fin : elle ne dit pas ce qui se passe dans ce cas.
+
+> Mais si la femme apostasie et reste apostate jusqu’à la — p. 143
+
+> fin de la période d’attente post maritale. — p. 144
+
+Est-ce une erreur d'impression ? Tant que tu ne me donnes pas la suite, l'assistant ne dira rien sur ce cas.
+
+**B3. Note de bas de page (p. 132).** Il y a un petit « 1 » après une parole, mais je n'ai trouvé aucun texte de
+note dans le fichier :
+
+> « Apprenez et enseignez à vos familles le bien »1. — p. 132
+
+Sais-tu ce que dit cette note dans le livre papier ?
+
+**B4. Symbole mal placé ? (p. 128).** Le symbole ﷺ apparaît après le nom de Allah. Je l'ai gardé tel qu'imprimé :
+
+> avant de savoir ce que Allah ta^ala ﷺ a rendu licite et illicite — p. 128
+
+Je le laisse ainsi, ou tu veux que je le signale autrement ?
+
+**B5. Fautes de frappe probables, gardées telles quelles.**
+
+> comme le ˆasr ou la prière du douha — p. 80
+
+> ([,] à ceux qui sont en rituel-comme pour ceux qui n’y sont pas engagés) — p. 126
+
+> (et-toute marche pour faire un péché) — p. 172
+
+> (ou arrêter un hajj-ou une ^oumrah surérogatoires) — p. 174
+
+Dans le fichier du livre, certains mots sont aussi collés ou coupés, par exemple :
+
+> (d’entrer dans la religion del’Islam) — p. 6
+
+> le Seigneur des mon des — p. 3
+
+Je n'ai rien corrigé : les citations affichées reprennent donc ces défauts. Veux-tu que je corrige seulement les
+espaces et les traits d'union évidents (sans toucher à aucune lettre), ou que je laisse tout tel quel ?
+
+**B6. Mesures anciennes.** Le livre définit le moudd, le sa^, le wasq, le mithqal avec ses propres mots, sans
+donner de kilos ni de grammes. L'assistant ne convertira donc pas en kilos (ce serait ajouter au livre). D'accord ?
+
+**B7. Détails renvoyés à d'autres livres.** Le livre dit que certains détails sont ailleurs :
+
+> le détail figurant dans des livres plus détaillés que ce résumé (moukhtasar). — p. 103
+
+> On en prend connaissance dans des livres plus détaillés. — p. 107
+
+Sur ces détails, l'assistant répondra « Je ne sais pas, demandez à un savant. » Veux-tu fournir ces autres livres ?
+
+**B8. Liste des renvois.** Le fichier `connaissance/al-qawlou-l-jaliyy/renvois.md` contient 17 endroits où le livre
+dit « comme on l'a vu précédemment ». Pour 13 d'entre eux, le livre ne dit pas la page : j'ai retrouvé le passage
+par les mêmes mots. Peux-tu valider cette liste ? L'assistant ne s'en sert pas tant que tu ne l'as pas validée.
+
+**B9. Pages non reprises.** Les pages 1–2 (titre, éditeur) et 184–185 (tableaux de translittération) ne sont pas
+dans les sources de l'assistant. D'accord ?
+
+## C. Ce qu'il me faut toujours de ta part pour avancer
+
+- **C1.** Créer le dépôt GitHub privé vide `islamic-ai-assistant` (sur github.com/new), puis me dire « c'est fait ».
+  Je ne peux pas le créer moi-même depuis ici.
+- **C2.** Une clé API Anthropic (à mettre toi-même dans Vercel, jamais dans la conversation). Sans clé, je n'ai pas
+  pu tester une seule vraie réponse de l'assistant : tout le reste est testé, pas cela.
+- **C3.** Une limite d'usage (nombre de questions par jour) pour éviter une facture surprise.
+- **C4.** Les autres ressources que tu veux ajouter, s'il y en a.
