@@ -100,8 +100,8 @@ export default function Home() {
       </section>
 
       <footer>
-        Cet assistant ne remplace pas un savant. Pour une situation personnelle, consultez un imam ou un
-        savant de confiance.
+        Cet assistant est un programme automatique : il peut se tromper. Il ne remplace pas un savant.
+        Pour une situation personnelle, consultez un imam ou un savant de confiance.
       </footer>
     </main>
   );

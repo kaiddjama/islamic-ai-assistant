@@ -14,8 +14,9 @@ Pour répondre vite : tu peux écrire le numéro et ta réponse, par exemple « 
 > et par transmission orale (auprès d’un savant scrupuleux et pieux) — p. 141
 
 Une application qui enseigne ce livre au public par écrit est-elle acceptable ? As-tu l'accord d'un savant pour ce
-projet ? Veux-tu que l'application affiche en permanence un message du type « Cette application ne remplace pas
-l'apprentissage auprès d'un savant » ? (Le texte exact du message serait à valider par toi.)
+projet ? L'application affiche aujourd'hui en bas de page : « Cet assistant est un programme automatique : il peut
+se tromper. Il ne remplace pas un savant. Pour une situation personnelle, consultez un imam ou un savant de
+confiance. » Ce texte convient-il, ou faut-il le changer ?
 
 **A2. Autorisation de l'éditeur.** Le livre est publié par DARUL-MASHARI^ (Beyrouth, 2012). L'application affiche
 des extraits du livre et envoie son texte au service Claude à chaque question. As-tu l'autorisation de l'éditeur ou
