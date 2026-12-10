@@ -63,6 +63,9 @@ parole de ^Ata' (p. 132). Les hadiths sont traités à part.
    montrer l'arabe tel qu'écrit dans le livre (الرِّبَا) ou tel qu'écrit dans le Mushaf (ٱلرِّبَوٰا۟) ?
    **Réglé par Kaid (10/12/2026) : pas de référence pour p. 90 et p. 128, comme le livre.** **Orthographe p. 128 : comme le livre (الرِّبَا), réglé par Kaid.**
 4. P. 81 : garder les mots أَنْعَمْتَ et الَّذِينَ tels que le livre les écrit, sans référence de verset ?
+   **Réglé par Kaid (10/12/2026) : mots tels que le livre les écrit, avec la référence « Al-Fatihah 1:7 ».**
+
+Toutes les questions sont réglées (10/12/2026).
 
 ## Sources
 
