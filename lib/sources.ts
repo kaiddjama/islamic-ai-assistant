@@ -21,6 +21,42 @@ export interface Passage {
   texte: string; // texte propre, sans les marqueurs de page
   /** Morceaux du texte avec leur page imprimée (marqueurs [[p. N]] du fichier source). */
   pages?: { page: number; debut: number }[];
+  /**
+   * Pour chaque marque [arabe] du texte : l'image du passage arabe tel qu'il est imprimé dans le livre
+   * (décision de Kaid, 10 déc. 2026 : l'arabe est montré en image découpée du livre, jamais retapé).
+   */
+  arabe?: ArabeImprime[];
+}
+
+export interface ArabeImprime {
+  debut: number; // position de la marque [arabe] dans le texte
+  page: number; // page imprimée
+  image: string; // chemin public de l'image, ex : /arabe/al-qawlou-l-jaliyy/p7-1.png
+}
+
+export const MARQUE_ARABE = "[arabe]";
+
+/**
+ * Relie chaque marque [arabe] à son image. La carte (fichier <source>.arabe.json, écrit par
+ * scripts/images-arabe.py) donne, page par page et dans l'ordre, l'image de chaque marque.
+ */
+export function attacherArabe(passages: Passage[], carte: Record<string, string[]>, slug: string): void {
+  const rang: Record<number, number> = {};
+  for (const p of passages) {
+    const liste: ArabeImprime[] = [];
+    let i = p.texte.indexOf(MARQUE_ARABE);
+    while (i >= 0) {
+      const page = pagesForRange(p, i, i + MARQUE_ARABE.length)[0];
+      if (page !== undefined) {
+        const k = rang[page] ?? 0;
+        rang[page] = k + 1;
+        const nom = carte[String(page)]?.[k];
+        if (nom) liste.push({ debut: i, page, image: `/arabe/${slug}/${nom}` });
+      }
+      i = p.texte.indexOf(MARQUE_ARABE, i + MARQUE_ARABE.length);
+    }
+    if (liste.length) p.arabe = liste;
+  }
 }
 
 const PAGE_MARKER = /\s*\[\[p\. (\d+)\]\]\s*/g;
@@ -137,7 +173,10 @@ export function loadPassages(dir: string = SOURCES_DIR): Passage[] {
       type: meta.type,
       citation: meta.citation,
     };
-    all.push(...splitIntoPassages(body, source, slug));
+    const passages = splitIntoPassages(body, source, slug);
+    const carteArabe = path.join(/*turbopackIgnore: true*/ dir, `${slug}.arabe.json`);
+    if (fs.existsSync(carteArabe)) attacherArabe(passages, JSON.parse(fs.readFileSync(carteArabe, "utf8")), slug);
+    all.push(...passages);
   }
 
   if (dir === SOURCES_DIR) cache = all;

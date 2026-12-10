@@ -33,6 +33,8 @@ export interface ModelAnswer {
 export interface VerifiedCitation extends Citation {
   label: string;
   pages: number[]; // page(s) imprimée(s) du livre où se trouve l'extrait
+  /** Images de l'arabe imprimé contenu dans l'extrait (une fois chacune, dans l'ordre). */
+  arabe?: { image: string; page: number }[];
 }
 
 export type VerifiedAnswer =
@@ -74,6 +76,19 @@ export function unknown(raison: string): VerifiedAnswer {
   return { statut: "inconnu", reponse: JE_NE_SAIS_PAS, raison };
 }
 
+/** Les images d'arabe imprimé dont la marque [arabe] se trouve dans l'extrait. */
+export function arabeDansExtrait(p: Passage, start: number, end: number): { arabe?: { image: string; page: number }[] } {
+  const vues = new Set<string>();
+  const arabe: { image: string; page: number }[] = [];
+  for (const a of p.arabe ?? []) {
+    if (a.debut >= start && a.debut < end && !vues.has(a.image)) {
+      vues.add(a.image);
+      arabe.push({ image: a.image, page: a.page });
+    }
+  }
+  return arabe.length ? { arabe } : {};
+}
+
 /**
  * Le garde-fou principal : une réponse n'est montrée que si CHAQUE citation
  * renvoie à un passage réellement envoyé ET que l'extrait cité s'y trouve mot pour mot.
@@ -112,6 +127,7 @@ export function verifyAnswer(
       extrait: passage.texte.slice(start, end),
       label: labelOf(passage),
       pages: pagesForRange(passage, start, end),
+      ...arabeDansExtrait(passage, start, end),
     });
   }
 

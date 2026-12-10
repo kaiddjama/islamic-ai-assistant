@@ -61,4 +61,41 @@ describe("Al Qawlou l-Jaliyy (vrai livre)", () => {
     }
     expect(aCheval, aCheval.join("\n")).toHaveLength(0);
   });
+
+  it("relie chaque marque [arabe] à une image découpée du livre, qui existe", () => {
+    const texteComplet = passages.map((p) => p.texte).join("\n");
+    const nbMarques = texteComplet.split("[arabe]").length - 1;
+    const reliees = passages.flatMap((p) => p.arabe ?? []);
+    expect(nbMarques).toBe(102);
+    expect(reliees).toHaveLength(nbMarques);
+    for (const a of reliees) {
+      expect(fs.existsSync(path.join(racine, "public", a.image)), a.image).toBe(true);
+      expect(a.image, "l'image porte le numéro de sa page").toContain(`/p${a.page}-`);
+    }
+  });
+
+  it("montre l'image de l'arabe sous une citation qui contient la marque (tachahhoud, p. 84)", () => {
+    const extrait = "(At-tahiyyatou [arabe] l-moubarakatou s-salawatou";
+    const cible = passages.find((p) => looseText(p.texte).includes(looseText(extrait)));
+    expect(cible).toBeDefined();
+    const r = verifyAnswer(
+      { statut: "repondu", reponse: "x", citations: [{ passage_id: cible!.id, extrait }] },
+      passages,
+      passageLabel,
+    );
+    expect(r.statut).toBe("repondu");
+    if (r.statut === "repondu") expect(r.citations[0].arabe).toEqual([{ image: "/arabe/al-qawlou-l-jaliyy/p84-1.png", page: 84 }]);
+  });
+
+  it("ne montre aucune image sous une citation sans arabe", () => {
+    const extrait = "le contrat est annulé lorsqu’une apostasie arrive";
+    const cible = passages.find((p) => looseText(p.texte).includes(looseText(extrait)));
+    const r = verifyAnswer(
+      { statut: "repondu", reponse: "x", citations: [{ passage_id: cible!.id, extrait }] },
+      passages,
+      passageLabel,
+    );
+    expect(r.statut).toBe("repondu");
+    if (r.statut === "repondu") expect(r.citations[0].arabe).toBeUndefined();
+  });
 });

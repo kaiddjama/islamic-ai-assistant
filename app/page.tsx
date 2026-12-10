@@ -2,7 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 
-type Citation = { passage_id: string; extrait: string; label: string; pages?: number[] };
+type Citation = {
+  passage_id: string;
+  extrait: string;
+  label: string;
+  pages?: number[];
+  arabe?: { image: string; page: number }[]; // arabe imprimé, en image découpée du livre
+};
 type Mesure = { modele: string; nom: string; secondes: number; cout_dollars: number | null };
 
 // Mode test (adresse terminée par ?test=1) : choisir le modèle, ou poser la question aux deux, et voir le coût.
@@ -184,7 +190,14 @@ export default function Home() {
                     <ol>
                       {m.citations.map((c, j) => (
                         <li key={j}>
-                          <blockquote>« {c.extrait} »</blockquote>
+                          <blockquote>« {c.arabe?.length ? c.extrait.replaceAll("[arabe]", "[arabe ↓]") : c.extrait} »</blockquote>
+                          {c.arabe?.map((a) => (
+                            <figure key={a.image} className="arabe">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img src={a.image} alt={`Texte arabe imprimé dans le livre, page ${a.page}`} loading="lazy" />
+                              <figcaption>Arabe tel qu&apos;imprimé dans le livre, p. {a.page}</figcaption>
+                            </figure>
+                          ))}
                           <cite>
                             {c.label}
                             {c.pages && c.pages.length > 0 && ` — p. ${c.pages.join("-")}`}
