@@ -11,7 +11,7 @@ type Citation = {
 };
 type Mesure = { modele: string; nom: string; secondes: number; cout_dollars: number | null };
 
-// Mode test (adresse terminée par ?test=1) : choisir le modèle, ou poser la question aux deux, et voir le coût.
+// Mode test réservé à Kaid (adresse terminée par ?test=<code secret CODE_TEST réglé dans Vercel>) : choisir le modèle, ou poser la question aux deux, et voir le coût.
 const CHOIX_TEST = [
   { valeur: "claude-opus-5-5", nom: "Opus 5.5" },
   { valeur: "claude-sonnet-5-5", nom: "Sonnet 5.5" },
@@ -47,11 +47,12 @@ export default function Home() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [question, setQuestion] = useState("");
   const [loading, setLoading] = useState(false);
-  const [modeTest, setModeTest] = useState(false);
+  const [codeTest, setCodeTest] = useState("");
+  const modeTest = codeTest !== "";
   const [choix, setChoix] = useState("les-deux");
 
   useEffect(() => {
-    setModeTest(new URLSearchParams(window.location.search).get("test") === "1");
+    setCodeTest(new URLSearchParams(window.location.search).get("test") ?? "");
   }, []);
   const nextId = useRef(1);
   const bottom = useRef<HTMLDivElement>(null);
@@ -95,8 +96,8 @@ export default function Home() {
         try {
           const res = await fetch("/api/ask", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ question: q, historique, modele: b.modele }),
+            headers: { "Content-Type": "application/json", ...(modeTest ? { "x-code-test": codeTest } : {}) },
+            body: JSON.stringify({ question: q, historique, ...(modeTest ? { modele: b.modele } : {}) }),
           });
           const data = await res.json();
           update = res.ok ? data : { erreur: data.erreur ?? "Une erreur est survenue." };

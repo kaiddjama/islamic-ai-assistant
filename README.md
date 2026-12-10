@@ -67,10 +67,12 @@ L'application n'est **pas ouverte au public** : c'est un test privé, tant que l
 
 ## Mode test (comparer les modèles)
 
-Ajouter `?test=1` à l'adresse : on peut alors choisir Opus 5.5, Sonnet 5.5 ou les deux, et voir sous chaque
-réponse le temps et le coût estimé (prix dans `lib/modeles.ts`). Les questions à poser sont dans
-`docs/questions-test.md`. Le serveur n'accepte que les modèles de la liste de `lib/modeles.ts`.
-À retirer ou à protéger avant toute ouverture au public.
+Réservé au propriétaire (décision de Kaid, 10 déc. 2026). Une seule fois : dans Vercel, Settings → Environment
+Variables, ajouter `CODE_TEST` (un code secret d'au moins 8 caractères, Production), puis redéployer.
+Ensuite ajouter `?test=<ce code>` à l'adresse : on peut alors choisir Opus 5.5, Sonnet 5.5 ou les deux, et voir
+sous chaque réponse le temps et le coût estimé (prix dans `lib/modeles.ts`). Sans le bon code, le serveur refuse
+le choix du modèle et ne montre aucun coût ; sans `CODE_TEST` réglé, le mode test est fermé pour tout le monde.
+Les questions à poser sont dans `docs/questions-test.md`.
 
 ## Organisation du code
 

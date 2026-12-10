@@ -24,6 +24,19 @@ export const MODELES: Record<string, Modele> = {
   },
 };
 
+/**
+ * Mode test réservé à Kaid (décision du 10 déc. 2026, quand l'app a été ouverte aux testeurs).
+ * Il ne marche qu'avec le code secret CODE_TEST que Kaid met lui-même dans Vercel (au moins 8 caractères).
+ * Sans ce réglage, le mode test est fermé pour tout le monde.
+ */
+export function codeTestValide(code: unknown): boolean {
+  const attendu = process.env.CODE_TEST ?? "";
+  if (attendu.length < 8 || typeof code !== "string" || code.length !== attendu.length) return false;
+  let diff = 0;
+  for (let i = 0; i < attendu.length; i++) diff |= attendu.charCodeAt(i) ^ code.charCodeAt(i);
+  return diff === 0;
+}
+
 export const MODELE_PAR_DEFAUT = process.env.CLAUDE_MODEL || "claude-opus-5-5";
 
 /** Renvoie le modèle demandé s'il est autorisé, sinon le modèle par défaut. */

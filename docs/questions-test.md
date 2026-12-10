@@ -5,8 +5,8 @@ Ce n'est pas la relecture par un savant (question A7) : c'est un premier tri.
 
 ## Comment faire le test
 
-1. Ouvrir l'application avec `?test=1` à la fin de l'adresse :
-   `https://islamic-ai-assistant-five.vercel.app/?test=1`
+1. Ouvrir l'application avec votre code secret à la fin de l'adresse (le code `CODE_TEST` réglé dans Vercel,
+   voir le README) : `https://islamic-ai-assistant-five.vercel.app/?test=VOTRE-CODE`
 2. En haut, choisir **Les deux (comparer)**. Chaque question part vers Opus 5.5 et Sonnet 5.5 en même temps.
 3. Sous chaque réponse, une étiquette jaune donne le modèle, le temps, le coût estimé et le statut.
 4. Poser les questions dans l'ordre. Pour les questions 9 et 10, rester dans la même conversation ; sinon cliquer

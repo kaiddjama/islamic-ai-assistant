@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { answerQuestion, MAX_ECHANGES, type Echange } from "@/lib/answer";
 import { JE_NE_SAIS_PAS } from "@/lib/verify";
+import { codeTestValide } from "@/lib/modeles";
 
 export const runtime = "nodejs";
 // Le livre entier est envoyé à Claude à chaque question : la réponse peut prendre plus d'une minute.
@@ -43,15 +44,22 @@ export async function POST(req: Request) {
         .map((e) => ({ question: e.question.slice(0, MAX_QUESTION_CHARS), reponse: e.reponse.slice(0, 3000) }))
     : [];
 
+  // Mode test (choix du modèle, coût affiché) : seulement avec le code secret de Kaid.
+  const modeTest = codeTestValide(req.headers.get("x-code-test"));
+  if (modele !== undefined && !modeTest) {
+    return NextResponse.json({ erreur: "Le mode test est réservé." }, { status: 403 });
+  }
+
   try {
     // « modele » ne peut être qu'un des modèles autorisés (lib/modeles.ts) ; sinon le modèle par défaut est utilisé.
-    const result = await answerQuestion(question.trim(), echanges, modele);
+    const { mesure, ...result } = await answerQuestion(question.trim(), echanges, modeTest ? modele : undefined);
+    const test = modeTest ? { mesure } : {};
     if (result.statut === "inconnu") {
       // La raison technique est gardée dans les journaux du serveur, pas montrée au public.
       console.info("[inconnu]", result.raison);
-      return NextResponse.json({ statut: "inconnu", reponse: JE_NE_SAIS_PAS, citations: [], mesure: result.mesure });
+      return NextResponse.json({ statut: "inconnu", reponse: JE_NE_SAIS_PAS, citations: [], ...test });
     }
-    return NextResponse.json(result);
+    return NextResponse.json({ ...result, ...test });
   } catch (err) {
     console.error("[erreur]", err);
     return NextResponse.json(

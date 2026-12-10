@@ -185,3 +185,21 @@ describe("étiquette sous les citations (A4)", () => {
     expect(passageLabel(p)).toBe("Titre, éd. 2012 — Chapitre des piliers de la prière");
   });
 });
+
+describe("mode test réservé (code CODE_TEST)", () => {
+  it("est fermé sans réglage, et n'accepte que le bon code", async () => {
+    const { codeTestValide } = await import("../lib/modeles");
+    const avant = process.env.CODE_TEST;
+    delete process.env.CODE_TEST;
+    expect(codeTestValide("1")).toBe(false);
+    expect(codeTestValide("")).toBe(false);
+    process.env.CODE_TEST = "court";
+    expect(codeTestValide("court")).toBe(false); // moins de 8 caractères : refusé
+    process.env.CODE_TEST = "un-code-secret-42";
+    expect(codeTestValide("un-code-secret-42")).toBe(true);
+    expect(codeTestValide("un-code-secret-43")).toBe(false);
+    expect(codeTestValide(null)).toBe(false);
+    if (avant === undefined) delete process.env.CODE_TEST;
+    else process.env.CODE_TEST = avant;
+  });
+});
