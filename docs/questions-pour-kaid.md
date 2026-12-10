@@ -58,9 +58,9 @@ dans le PDF (les polices arabes du fichier ne donnent pas les vraies lettres). J
 (c) on laisse l'arabe de côté définitivement. Je ne recopie pas l'arabe « de mémoire » : ce serait inventer.
 Décision de Kaid : (a), garder la marque `[arabe]`, la transcription latine et le français du livre.
 
-**A6. Images, sons, questions des utilisateurs.** Par précaution, l'application n'a aucune image d'être vivant,
+**A6. Images, sons, questions des utilisateurs. RÉGLÉ le 10 décembre 2026.** Par précaution, l'application n'a aucune image d'être vivant,
 aucun son, et ne garde pas les questions des utilisateurs (détail et passages dans `regles-de-conduite.md`,
-partie 2). Tu confirmes ?
+partie 2). Décision de Kaid : « Oui, les trois ».
 
 **A7. Relecture par un savant.** Avant d'ouvrir au public, il faudrait une liste de questions test (30 à 50) dont
 les réponses de l'assistant sont relues par toi ou par un savant. Qui fera cette relecture ?
