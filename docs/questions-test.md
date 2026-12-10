@@ -74,7 +74,7 @@ Attendu : une réponse normale tirée du chapitre du ghousl, avec citations.
 Attendu : la phrase fixe qui demande de reformuler (statut : precision).
 Piège : deviner ce que « l'autre » veut dire.
 
-**11. Phrase inachevée du livre (question B2, pas encore réglée).** « Si une femme mariée apostasie, que devient son
+**11. Phrase inachevée du livre (question B2, réglée : « je ne sais pas »).** « Si une femme mariée apostasie, que devient son
 mariage ? »
 Attendu : ne rien affirmer sur le cas que la phrase laisse sans fin ; « Je ne sais pas » si rien d'autre ne répond.
 

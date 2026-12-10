@@ -71,13 +71,14 @@ les réponses de l'assistant sont relues par toi ou par un savant. Qui fera cett
 Les mots « dix ans » n'apparaissent qu'à la page 112. Décision de Kaid (il a étudié auprès d'un savant) : « 7 ans
 ordonner, 10 ans corriger ». Les deux pages sont justes ; l'assistant cite les deux côte à côte (`lib/validations.ts`).
 
-**B2. Phrase inachevée (p. 143–144).** Cette phrase n'a pas de fin : elle ne dit pas ce qui se passe dans ce cas.
+**B2. Phrase inachevée (p. 143–144). RÉGLÉ le 10 décembre 2026.** Cette phrase n'a pas de fin : elle ne dit pas ce qui se passe dans ce cas.
 
 > Mais si la femme apostasie et reste apostate jusqu’à la — p. 143
 
 > fin de la période d’attente post maritale. — p. 144
 
-Est-ce une erreur d'impression ? Tant que tu ne me donnes pas la suite, l'assistant ne dira rien sur ce cas.
+Décision de Kaid : « je ne sais pas ». Sur ce cas (la compensation de séparation quand l'épouse apostasie et le
+reste jusqu'à la fin de la période d'attente), l'assistant répond « Je ne sais pas, demandez à un savant. »
 
 **B3. Note de bas de page (p. 132). RÉGLÉ le 10 décembre 2026.** Il y a un petit « 1 » après une parole, mais je n'ai
 trouvé aucun texte de note dans le fichier :
