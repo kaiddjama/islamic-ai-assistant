@@ -18,7 +18,7 @@
    imprimés, parenthèses appartenant à un passage en arabe, ordre de lecture de trois pages, un chiffre de note).
    Aucune lettre du texte français ne diffère.
 2. Les coupures de mots en fin de ligne ont été relues une par une (52 mots recollés, 62 traits d'union gardés).
-3. Les espaces entre les mots sont ceux du fichier PDF lui-même, y compris ses défauts (voir question B5).
+3. Les espaces entre les mots sont ceux du fichier PDF lui-même, y compris ses défauts (question B5 : Kaid a décidé le 10 décembre 2026 de ne rien corriger).
 4. Plusieurs pages ont été comparées à l'œil avec l'image de la page (p. 3, 6, 10, 84).
 5. J'ai lu le livre en entier, de la page 3 à la page 183.
 
@@ -30,7 +30,7 @@
   un fichier texte ne garde pas le soulignement.
 - **La couleur** (texte d'origine en couleur, commentaire en noir) n'est pas conservée : seules les parenthèses
   marquent la différence.
-- **Une note de bas de page** (p. 132) n'a pas été retrouvée. (Question B3.)
+- **Une note de bas de page** (p. 132) n'a pas été retrouvée. (Question B3 : Kaid a décidé le 10 décembre 2026 de la laisser absente.)
 - **Aucune vraie réponse de l'assistant n'a pu être testée** : il faut une clé API Anthropic, que je n'ai pas ici.
   Les programmes de contrôle (citations, pages, rejet des réponses non conformes) sont testés, eux.
 

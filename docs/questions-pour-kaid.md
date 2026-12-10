@@ -16,8 +16,9 @@ Pour répondre vite : tu peux écrire le numéro et ta réponse, par exemple « 
 Décision de Kaid, dans ses mots : « no teaching then just question, you are just the gateway to a scholar you
 won't teach ». Ce qui a été fait : le mode « Apprendre un sujet » est retiré ; l'assistant répond seulement à une
 question précise ; à une demande de cours il répond par une phrase fixe qui renvoie vers un savant ; l'écran présente
-l'assistant comme une passerelle vers un savant. Restent à confirmer : le texte exact des phrases affichées, et s'il
-faut nommer un savant précis vers qui renvoyer.
+l'assistant comme une passerelle vers un savant. Kaid a aussi choisi, le 10 décembre 2026, de ne nommer aucun savant
+précis : l'écran dit seulement « un savant » (choix « No name, just 'un savant' »). Reste à confirmer : le texte exact
+des phrases affichées.
 
 **A2. Autorisation de l'éditeur.** Le livre est publié par DARUL-MASHARI^ (Beyrouth, 2012). L'application affiche
 des extraits du livre et envoie son texte au service Claude à chaque question. As-tu l'autorisation de l'éditeur ou
@@ -78,20 +79,21 @@ délaisse la prière, que doit répondre l'assistant ?
 
 Est-ce une erreur d'impression ? Tant que tu ne me donnes pas la suite, l'assistant ne dira rien sur ce cas.
 
-**B3. Note de bas de page (p. 132).** Il y a un petit « 1 » après une parole, mais je n'ai trouvé aucun texte de
-note dans le fichier :
+**B3. Note de bas de page (p. 132). RÉGLÉ le 10 décembre 2026.** Il y a un petit « 1 » après une parole, mais je n'ai
+trouvé aucun texte de note dans le fichier :
 
 > « Apprenez et enseignez à vos familles le bien »1. — p. 132
 
-Sais-tu ce que dit cette note dans le livre papier ?
+Décision de Kaid : la note reste absente. L'assistant n'en dit rien.
 
-**B4. Symbole mal placé ? (p. 128).** Le symbole ﷺ apparaît après le nom de Allah. Je l'ai gardé tel qu'imprimé :
+**B4. Symbole mal placé ? (p. 128). RÉGLÉ le 10 décembre 2026.** Le symbole ﷺ apparaît après le nom de Allah. Je l'ai
+gardé tel qu'imprimé :
 
 > avant de savoir ce que Allah ta^ala ﷺ a rendu licite et illicite — p. 128
 
-Je le laisse ainsi, ou tu veux que je le signale autrement ?
+Décision de Kaid : le symbole reste tel qu'imprimé.
 
-**B5. Fautes de frappe probables, gardées telles quelles.**
+**B5. Fautes de frappe probables, gardées telles quelles. RÉGLÉ le 10 décembre 2026.**
 
 > comme le ˆasr ou la prière du douha — p. 80
 
@@ -107,26 +109,27 @@ Dans le fichier du livre, certains mots sont aussi collés ou coupés, par exemp
 
 > le Seigneur des mon des — p. 3
 
-Je n'ai rien corrigé : les citations affichées reprennent donc ces défauts. Veux-tu que je corrige seulement les
-espaces et les traits d'union évidents (sans toucher à aucune lettre), ou que je laisse tout tel quel ?
+Décision de Kaid : aucune correction, ni des espaces ni des traits d'union. Les citations affichées reprennent donc
+ces défauts, exactement comme dans le fichier du livre.
 
-**B6. Mesures anciennes.** Le livre définit le moudd, le sa^, le wasq, le mithqal avec ses propres mots, sans
-donner de kilos ni de grammes. L'assistant ne convertira donc pas en kilos (ce serait ajouter au livre). D'accord ?
+**B6. Mesures anciennes. RÉGLÉ le 10 décembre 2026.** Le livre définit le moudd, le sa^, le wasq, le mithqal avec ses
+propres mots, sans donner de kilos ni de grammes. Décision de Kaid : l'assistant ne convertit pas en kilos ni en
+grammes (ce serait ajouter au livre).
 
-**B7. Détails renvoyés à d'autres livres.** Le livre dit que certains détails sont ailleurs :
+**B7. Détails renvoyés à d'autres livres. RÉGLÉ le 10 décembre 2026.** Le livre dit que certains détails sont ailleurs :
 
 > le détail figurant dans des livres plus détaillés que ce résumé (moukhtasar). — p. 103
 
 > On en prend connaissance dans des livres plus détaillés. — p. 107
 
-Sur ces détails, l'assistant répondra « Je ne sais pas, demandez à un savant. » Veux-tu fournir ces autres livres ?
+Décision de Kaid : sur ces détails, l'assistant répond « Je ne sais pas, demandez à un savant. »
 
 **B8. Liste des renvois.** Le fichier `connaissance/al-qawlou-l-jaliyy/renvois.md` contient 17 endroits où le livre
 dit « comme on l'a vu précédemment ». Pour 13 d'entre eux, le livre ne dit pas la page : j'ai retrouvé le passage
 par les mêmes mots. Peux-tu valider cette liste ? L'assistant ne s'en sert pas tant que tu ne l'as pas validée.
 
-**B9. Pages non reprises.** Les pages 1–2 (titre, éditeur) et 184–185 (tableaux de translittération) ne sont pas
-dans les sources de l'assistant. D'accord ?
+**B9. Pages non reprises. RÉGLÉ le 10 décembre 2026.** Les pages 1–2 (titre, éditeur) et 184–185 (tableaux de translittération) ne sont pas
+dans les sources de l'assistant. Décision de Kaid : elles restent en dehors.
 
 ## C. Ce qu'il me faut toujours de ta part pour avancer
 
