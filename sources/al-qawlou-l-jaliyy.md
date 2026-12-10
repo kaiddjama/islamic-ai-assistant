@@ -3,6 +3,7 @@ titre: Al Qawlou l-Jaliyy — Résumé rassemblant la Connaissance Indispensable
 auteur: Section des Recherches et des Etudes Islamiques de l’Association des Projets de Bienfaisance Islamiques
 reference: Première Edition, 2012 / 1433 H, DARUL-MASHARI^, Beyrouth - Liban
 type: fiqh
+citation: Al Qawlou l-Jaliyy, éd. 2012
 ---
 
 ## Introduction (avant le premier chapitre)

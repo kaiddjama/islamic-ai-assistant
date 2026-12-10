@@ -41,14 +41,15 @@ Décision de Kaid : choix (b), « Répondre + voyez un savant ». Quand une rép
 en rouge : « Sujet sensible : ce qui précède rapporte seulement le texte du livre. Pour votre cas ou celui d'une
 personne, demandez à un savant. » (`lib/validations.ts`)
 
-**A4. Auteur à afficher.** Les pages du livre ne nomment pas l'auteur du commentaire. La page de titre nomme la
+**A4. Auteur à afficher. RÉGLÉ le 10 décembre 2026.** Les pages du livre ne nomment pas l'auteur du commentaire. La page de titre nomme la
 « Section des Recherches et des Etudes Islamiques de l’Association des Projets de Bienfaisance Islamiques », et le
 texte d'origine est attribué ainsi :
 
 > (Nous l’avons intitulé : L’Abrégé de ^Abdou l-Lahi l-Harariyy rassemblant la Connaissance Indispenable de la Religion) — p. 5
 
 Sous chaque citation, l'application affiche aujourd'hui le titre, la Section comme auteur, l'édition 2012 et la
-page. Est-ce correct ?
+page. Décision de Kaid : « Version courte ». Sous chaque citation : « Al Qawlou l-Jaliyy, éd. 2012 — Chapitre … — p. N »,
+sans le nom de la Section.
 
 **A5. Texte arabe.** Les passages en écriture arabe (versets, hadiths, noms) n'ont pas pu être lus de façon sûre
 dans le PDF (les polices arabes du fichier ne donnent pas les vraies lettres). Je les ai remplacés par la marque

@@ -11,6 +11,7 @@ export interface SourceMeta {
   auteur?: string;
   reference?: string; // édition, tome, traducteur, lien...
   type?: string; // coran | hadith | fiqh | autre
+  citation?: string; // forme courte affichée sous chaque citation (ex. « Al Qawlou l-Jaliyy, éd. 2012 »)
 }
 
 export interface Passage {
@@ -134,6 +135,7 @@ export function loadPassages(dir: string = SOURCES_DIR): Passage[] {
       auteur: meta.auteur,
       reference: meta.reference,
       type: meta.type,
+      citation: meta.citation,
     };
     all.push(...splitIntoPassages(body, source, slug));
   }
@@ -144,6 +146,11 @@ export function loadPassages(dir: string = SOURCES_DIR): Passage[] {
 
 /** Libellé lisible d'un passage, pour l'affichage des références. */
 export function passageLabel(p: Passage): string {
+  // Forme courte (décision A4 de Kaid, 10 déc. 2026) : « Titre court, édition — Chapitre … ».
+  if (p.source.citation) {
+    const chapitre = p.section?.replace(/^\(Chapitre\)\s*/, "Chapitre ");
+    return chapitre ? `${p.source.citation} — ${chapitre}` : p.source.citation;
+  }
   const parts = [p.source.titre];
   if (p.source.auteur) parts.push(p.source.auteur);
   if (p.section) parts.push(p.section);

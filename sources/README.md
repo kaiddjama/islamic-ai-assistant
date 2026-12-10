@@ -17,6 +17,7 @@ titre: Titre exact du livre ou du document
 auteur: Nom de l'auteur
 reference: Édition, traducteur, année, tome (ou lien)
 type: coran | hadith | fiqh | autre
+citation: Forme courte affichée sous chaque citation (facultatif), ex. « Al Qawlou l-Jaliyy, éd. 2012 »
 ---
 
 ## Titre de la première section (ex. : Chapitre des ablutions)

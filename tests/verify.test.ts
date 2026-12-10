@@ -172,3 +172,16 @@ describe("sujets sensibles (A3)", () => {
     expect(estSensible([{ fichier: "autre-livre.md", pages: [43] }])).toBe(false);
   });
 });
+
+describe("étiquette sous les citations (A4)", () => {
+  it("utilise la forme courte quand l'en-tête la donne", async () => {
+    const { passageLabel } = await import("../lib/sources");
+    const p = {
+      id: "x#1",
+      source: { fichier: "x.md", titre: "Titre long", auteur: "Auteur", reference: "Éd.", citation: "Titre, éd. 2012" },
+      section: "(Chapitre) des piliers de la prière",
+      texte: "…",
+    };
+    expect(passageLabel(p)).toBe("Titre, éd. 2012 — Chapitre des piliers de la prière");
+  });
+});
