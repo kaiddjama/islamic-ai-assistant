@@ -20,10 +20,11 @@ l'assistant comme une passerelle vers un savant. Kaid a aussi choisi, le 10 déc
 précis : l'écran dit seulement « un savant » (choix « No name, just 'un savant' »). Reste à confirmer : le texte exact
 des phrases affichées.
 
-**A2. Autorisation de l'éditeur.** Le livre est publié par DARUL-MASHARI^ (Beyrouth, 2012). L'application affiche
+**A2. Autorisation de l'éditeur. RÉGLÉ le 10 décembre 2026.** Le livre est publié par DARUL-MASHARI^ (Beyrouth, 2012). L'application affiche
 des extraits du livre et envoie son texte au service Claude à chaque question. As-tu l'autorisation de l'éditeur ou
 de l'association pour cet usage ? Je n'ai pas trouvé de passage du livre qui parle de ce cas précis, je ne peux donc
 pas dire ce que le livre en dit : c'est une étape à vérifier de ton côté.
+Réponse de Kaid : « Oui, j'ai l'accord ». Il garde la trace écrite de cet accord.
 
 **A3. Sujets sensibles. RÉGLÉ le 10 décembre 2026.** Le livre contient des jugements que l'assistant, tel qu'il est réglé aujourd'hui,
 répéterait au public si on lui pose la question :
