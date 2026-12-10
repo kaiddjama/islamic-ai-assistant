@@ -68,7 +68,7 @@ L'application n'est **pas ouverte au public** : c'est un test privé, tant que l
 ## Organisation du code
 
 ```
-app/page.tsx          Interface (une seule chose : poser une question ; l'assistant n'enseigne pas)
+app/page.tsx          Interface en forme de messagerie (bulles) ; chaque question est traitée seule
 app/api/ask/route.ts  Point d'entrée serveur appelé par l'interface
 lib/prompt.ts         Règles données à Claude
 lib/sources.ts        Lecture et découpage des sources
