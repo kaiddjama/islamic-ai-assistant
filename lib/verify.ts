@@ -34,7 +34,7 @@ export interface VerifiedCitation extends Citation {
   label: string;
   pages: number[]; // page(s) imprimée(s) du livre où se trouve l'extrait
   /** Images de l'arabe imprimé contenu dans l'extrait (une fois chacune, dans l'ordre). */
-  arabe?: { image: string; page: number }[];
+  arabe?: { image: string; page: number; reference?: string }[];
 }
 
 export type VerifiedAnswer =
@@ -77,13 +77,17 @@ export function unknown(raison: string): VerifiedAnswer {
 }
 
 /** Les images d'arabe imprimé dont la marque [arabe] se trouve dans l'extrait. */
-export function arabeDansExtrait(p: Passage, start: number, end: number): { arabe?: { image: string; page: number }[] } {
+export function arabeDansExtrait(
+  p: Passage,
+  start: number,
+  end: number,
+): { arabe?: { image: string; page: number; reference?: string }[] } {
   const vues = new Set<string>();
-  const arabe: { image: string; page: number }[] = [];
+  const arabe: { image: string; page: number; reference?: string }[] = [];
   for (const a of p.arabe ?? []) {
     if (a.debut >= start && a.debut < end && !vues.has(a.image)) {
       vues.add(a.image);
-      arabe.push({ image: a.image, page: a.page });
+      arabe.push(a.reference ? { image: a.image, page: a.page, reference: a.reference } : { image: a.image, page: a.page });
     }
   }
   return arabe.length ? { arabe } : {};

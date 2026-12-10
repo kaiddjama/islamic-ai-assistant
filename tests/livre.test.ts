@@ -98,4 +98,15 @@ describe("Al Qawlou l-Jaliyy (vrai livre)", () => {
     expect(r.statut).toBe("repondu");
     if (r.statut === "repondu") expect(r.citations[0].arabe).toBeUndefined();
   });
+  it("donne la référence validée par Kaid sous l'arabe d'un verset (p. 10, Ach-Choura 42:11), et aucune à la p. 90", () => {
+    const refs = JSON.parse(fs.readFileSync(path.join(racine, "sources", "al-qawlou-l-jaliyy.references.json"), "utf8"));
+    const images = Object.keys(refs).filter((k) => !k.startsWith("_"));
+    expect(images).toHaveLength(15);
+    for (const nom of images) expect(fs.existsSync(path.join(racine, "public", "arabe", "al-qawlou-l-jaliyy", nom)), nom).toBe(true);
+    const tous = passages.flatMap((p) => p.arabe ?? []);
+    expect(tous.find((a) => a.image.endsWith("/p10-1.png"))?.reference).toBe("Qour'an, Ach-Choura 42:11");
+    expect(tous.find((a) => a.image.endsWith("/p90-1.png"))?.reference).toBeUndefined();
+    expect(tous.find((a) => a.image.endsWith("/p128-2.png"))?.reference).toBeUndefined();
+    expect(tous.find((a) => a.image.endsWith("/p158-1.png"))?.reference).toBeUndefined();
+  });
 });
