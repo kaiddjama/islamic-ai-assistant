@@ -24,6 +24,7 @@ type Message =
       erreur?: string;
       mesure?: Mesure;
       modeleDemande?: string;
+      avertissement?: string;
     };
 
 // Message d'accueil fixe (écrit à l'avance, pas produit par l'IA).
@@ -193,7 +194,8 @@ export default function Home() {
                     </ol>
                   </details>
                 )}
-                {m.statut === "repondu" && (
+                {m.avertissement && <div className="sensible">{m.avertissement}</div>}
+                {m.statut === "repondu" && !m.avertissement && (
                   <div className="scholar">
                     Pour apprendre ce sujet, ou pour votre situation personnelle, adressez-vous à un savant.
                   </div>

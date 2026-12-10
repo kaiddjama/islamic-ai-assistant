@@ -162,3 +162,13 @@ describe("modèles", () => {
     expect(c).toBeCloseTo(0.11, 6);
   });
 });
+
+describe("sujets sensibles (A3)", () => {
+  it("reconnaît une citation venant des pages sensibles du livre, et seulement elles", async () => {
+    const { estSensible } = await import("../lib/validations");
+    expect(estSensible([{ fichier: "al-qawlou-l-jaliyy.md", pages: [43] }])).toBe(true);
+    expect(estSensible([{ fichier: "al-qawlou-l-jaliyy.md", pages: [151] }])).toBe(true);
+    expect(estSensible([{ fichier: "al-qawlou-l-jaliyy.md", pages: [58, 59] }])).toBe(false);
+    expect(estSensible([{ fichier: "autre-livre.md", pages: [43] }])).toBe(false);
+  });
+});

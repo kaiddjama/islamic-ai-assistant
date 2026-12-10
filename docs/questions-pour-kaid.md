@@ -25,7 +25,7 @@ des extraits du livre et envoie son texte au service Claude à chaque question. 
 de l'association pour cet usage ? Je n'ai pas trouvé de passage du livre qui parle de ce cas précis, je ne peux donc
 pas dire ce que le livre en dit : c'est une étape à vérifier de ton côté.
 
-**A3. Sujets sensibles.** Le livre contient des jugements que l'assistant, tel qu'il est réglé aujourd'hui,
+**A3. Sujets sensibles. RÉGLÉ le 10 décembre 2026.** Le livre contient des jugements que l'assistant, tel qu'il est réglé aujourd'hui,
 répéterait au public si on lui pose la question :
 
 - les jugements de l'apostat (p. 42–44) et la longue liste des paroles et actes de mécréance (p. 25–41) ;
@@ -36,7 +36,9 @@ Que doit faire l'assistant sur ces sujets ? Trois choix possibles :
 (a) répondre comme pour le reste, avec les citations du livre ;
 (b) répondre avec les citations, et ajouter toujours « demandez à un savant pour votre cas » ;
 (c) répondre « Je ne sais pas, demandez à un savant. »
-Je ne choisis pas à ta place.
+Décision de Kaid : choix (b), « Répondre + voyez un savant ». Quand une réponse cite une de ces pages, l'écran ajoute
+en rouge : « Sujet sensible : ce qui précède rapporte seulement le texte du livre. Pour votre cas ou celui d'une
+personne, demandez à un savant. » (`lib/validations.ts`)
 
 **A4. Auteur à afficher.** Les pages du livre ne nomment pas l'auteur du commentaire. La page de titre nomme la
 « Section des Recherches et des Etudes Islamiques de l’Association des Projets de Bienfaisance Islamiques », et le

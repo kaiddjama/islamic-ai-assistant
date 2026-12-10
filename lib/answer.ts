@@ -7,6 +7,7 @@ import { loadPassages, passageLabel, type Passage } from "./sources";
 import { unknown, verifyAnswer, type VerifiedAnswer } from "./verify";
 
 import { choisirModele, coutDollars, MODELES } from "./modeles";
+import { AVERTISSEMENT_SENSIBLE, estSensible } from "./validations";
 
 const AnswerSchema = z.object({
   statut: z.enum(["repondu", "inconnu", "enseignement", "precision"]),
@@ -59,7 +60,7 @@ export interface Mesure {
   cout_dollars: number | null;
 }
 
-export type Resultat = VerifiedAnswer & { mesure?: Mesure };
+export type Resultat = VerifiedAnswer & { mesure?: Mesure; avertissement?: string };
 
 export async function answerQuestion(
   question: string,
@@ -109,5 +110,13 @@ export async function answerQuestion(
   if (response.stop_reason === "refusal") return { ...unknown("le modèle a refusé de répondre"), mesure };
   if (response.stop_reason === "max_tokens") return { ...unknown("réponse incomplète"), mesure };
 
-  return { ...verifyAnswer(response.parsed_output, passages, passageLabel), mesure };
+  const verifie = verifyAnswer(response.parsed_output, passages, passageLabel);
+  if (verifie.statut === "repondu") {
+    const fichiers = new Map(passages.map((p) => [p.id, p.source.fichier]));
+    const sensible = estSensible(
+      verifie.citations.map((c) => ({ fichier: fichiers.get(c.passage_id) ?? "", pages: c.pages })),
+    );
+    if (sensible) return { ...verifie, mesure, avertissement: AVERTISSEMENT_SENSIBLE };
+  }
+  return { ...verifie, mesure };
 }
