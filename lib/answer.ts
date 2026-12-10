@@ -6,7 +6,7 @@ import { selectPassages } from "./search";
 import { loadPassages, passageLabel, type Passage } from "./sources";
 import { unknown, verifyAnswer, type VerifiedAnswer } from "./verify";
 
-const MODEL = process.env.CLAUDE_MODEL || "claude-opus-5-5";
+import { choisirModele, coutDollars, MODELES } from "./modeles";
 
 const AnswerSchema = z.object({
   statut: z.enum(["repondu", "inconnu", "enseignement", "precision"]),
@@ -51,7 +51,23 @@ export function formatConversation(historique: Echange[]): string {
   return `<conversation>\n${lignes.join("\n")}\n</conversation>\n\n`;
 }
 
-export async function answerQuestion(question: string, historique: Echange[] = []): Promise<VerifiedAnswer> {
+/** Informations pour comparer les modèles : lequel a répondu, combien de temps, combien ça a coûté. */
+export interface Mesure {
+  modele: string;
+  nom: string;
+  secondes: number;
+  cout_dollars: number | null;
+}
+
+export type Resultat = VerifiedAnswer & { mesure?: Mesure };
+
+export async function answerQuestion(
+  question: string,
+  historique: Echange[] = [],
+  modeleDemande?: unknown,
+): Promise<Resultat> {
+  const model = choisirModele(modeleDemande);
+  const debut = Date.now();
   const all = loadPassages();
   if (all.length === 0) return unknown("aucune source n'a encore été ajoutée");
 
@@ -61,7 +77,7 @@ export async function answerQuestion(question: string, historique: Echange[] = [
   if (passages.length === 0) return unknown("aucun passage en lien avec la question");
 
   const response = await getClient().messages.parse({
-    model: MODEL,
+    model,
     max_tokens: 16000,
     // "medium" : bon équilibre qualité / coût pour des questions-réponses.
     output_config: { effort: "medium", format: zodOutputFormat(AnswerSchema) },
@@ -82,9 +98,16 @@ export async function answerQuestion(question: string, historique: Echange[] = [
     ],
   });
 
-  // Si le modèle refuse ou est coupé, on ne montre rien de risqué.
-  if (response.stop_reason === "refusal") return unknown("le modèle a refusé de répondre");
-  if (response.stop_reason === "max_tokens") return unknown("réponse incomplète");
+  const mesure: Mesure = {
+    modele: model,
+    nom: MODELES[model]?.nom ?? model,
+    secondes: Math.round((Date.now() - debut) / 100) / 10,
+    cout_dollars: coutDollars(model, response.usage),
+  };
 
-  return verifyAnswer(response.parsed_output, passages, passageLabel);
+  // Si le modèle refuse ou est coupé, on ne montre rien de risqué.
+  if (response.stop_reason === "refusal") return { ...unknown("le modèle a refusé de répondre"), mesure };
+  if (response.stop_reason === "max_tokens") return { ...unknown("réponse incomplète"), mesure };
+
+  return { ...verifyAnswer(response.parsed_output, passages, passageLabel), mesure };
 }

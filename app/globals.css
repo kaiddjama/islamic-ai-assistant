@@ -65,3 +65,6 @@ cite { font-size: 0.8rem; color: var(--muted); font-style: normal; }
 }
 .composer button:disabled { opacity: 0.45; cursor: default; }
 .notice { font-size: 0.72rem; color: var(--muted); text-align: center; padding: 4px 12px 8px; background: #f0f2f5; flex-shrink: 0; }
+.modele { font: inherit; font-size: 0.8rem; border-radius: 14px; padding: 3px 8px; border: none; margin-left: auto; }
+.testbar { background: #fff4d6; color: #6b5200; font-size: 0.8rem; text-align: center; padding: 4px 8px; flex-shrink: 0; }
+.mesure { margin-top: 6px; font-size: 0.75rem; color: #6b5200; background: #fff4d6; border-radius: 6px; padding: 2px 6px; }

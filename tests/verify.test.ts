@@ -146,3 +146,19 @@ describe("pages", () => {
     expect(next.statut === "repondu" && next.citations[0].pages).toEqual([13]);
   });
 });
+
+describe("modèles", () => {
+  it("n'accepte que les modèles autorisés et calcule le coût", async () => {
+    const { choisirModele, coutDollars, MODELE_PAR_DEFAUT } = await import("../lib/modeles");
+    expect(choisirModele("claude-sonnet-5-5")).toBe("claude-sonnet-5-5");
+    expect(choisirModele("un-autre-modele")).toBe(MODELE_PAR_DEFAUT);
+    expect(choisirModele(undefined)).toBe(MODELE_PAR_DEFAUT);
+    // 1 million de jetons lus en cache + 1 000 jetons de sortie sur Sonnet : 0,10 $ + 0,01 $
+    const c = coutDollars("claude-sonnet-5-5", {
+      input_tokens: 0,
+      output_tokens: 1000,
+      cache_read_input_tokens: 1_000_000,
+    });
+    expect(c).toBeCloseTo(0.11, 6);
+  });
+});

@@ -17,7 +17,11 @@ export async function POST(req: Request) {
     return NextResponse.json({ erreur: "Requête invalide." }, { status: 400 });
   }
 
-  const { question, historique } = (body ?? {}) as { question?: unknown; historique?: unknown };
+  const { question, historique, modele } = (body ?? {}) as {
+    question?: unknown;
+    historique?: unknown;
+    modele?: unknown;
+  };
   if (typeof question !== "string" || !question.trim()) {
     return NextResponse.json({ erreur: "Merci d'écrire une question." }, { status: 400 });
   }
@@ -40,11 +44,12 @@ export async function POST(req: Request) {
     : [];
 
   try {
-    const result = await answerQuestion(question.trim(), echanges);
+    // « modele » ne peut être qu'un des modèles autorisés (lib/modeles.ts) ; sinon le modèle par défaut est utilisé.
+    const result = await answerQuestion(question.trim(), echanges, modele);
     if (result.statut === "inconnu") {
       // La raison technique est gardée dans les journaux du serveur, pas montrée au public.
       console.info("[inconnu]", result.raison);
-      return NextResponse.json({ statut: "inconnu", reponse: JE_NE_SAIS_PAS, citations: [] });
+      return NextResponse.json({ statut: "inconnu", reponse: JE_NE_SAIS_PAS, citations: [], mesure: result.mesure });
     }
     return NextResponse.json(result);
   } catch (err) {

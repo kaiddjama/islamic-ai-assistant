@@ -65,6 +65,13 @@ L'application n'est **pas ouverte au public** : c'est un test privé, tant que l
    console Anthropic (réglages de facturation, limites de dépense). L'application n'a pas encore de limite du
    nombre de questions par jour : c'est à ajouter avant toute ouverture au public.
 
+## Mode test (comparer les modèles)
+
+Ajouter `?test=1` à l'adresse : on peut alors choisir Opus 5.5, Sonnet 5.5 ou les deux, et voir sous chaque
+réponse le temps et le coût estimé (prix dans `lib/modeles.ts`). Les questions à poser sont dans
+`docs/questions-test.md`. Le serveur n'accepte que les modèles de la liste de `lib/modeles.ts`.
+À retirer ou à protéger avant toute ouverture au public.
+
 ## Organisation du code
 
 ```

@@ -3,6 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 
 type Citation = { passage_id: string; extrait: string; label: string; pages?: number[] };
+type Mesure = { modele: string; nom: string; secondes: number; cout_dollars: number | null };
+
+// Mode test (adresse terminée par ?test=1) : choisir le modèle, ou poser la question aux deux, et voir le coût.
+const CHOIX_TEST = [
+  { valeur: "claude-opus-5-5", nom: "Opus 5.5" },
+  { valeur: "claude-sonnet-5-5", nom: "Sonnet 5.5" },
+  { valeur: "les-deux", nom: "Les deux (comparer)" },
+];
 type Message =
   | { id: number; role: "user"; text: string; time: string }
   | {
@@ -14,6 +22,8 @@ type Message =
       reponse?: string;
       citations?: Citation[];
       erreur?: string;
+      mesure?: Mesure;
+      modeleDemande?: string;
     };
 
 // Message d'accueil fixe (écrit à l'avance, pas produit par l'IA).
@@ -30,6 +40,12 @@ export default function Home() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [question, setQuestion] = useState("");
   const [loading, setLoading] = useState(false);
+  const [modeTest, setModeTest] = useState(false);
+  const [choix, setChoix] = useState("les-deux");
+
+  useEffect(() => {
+    setModeTest(new URLSearchParams(window.location.search).get("test") === "1");
+  }, []);
   const nextId = useRef(1);
   const bottom = useRef<HTMLDivElement>(null);
 
@@ -41,13 +57,21 @@ export default function Home() {
     const q = question.trim();
     if (!q || loading) return;
     const userId = nextId.current++;
-    const botId = nextId.current++;
+    // Hors mode test : le modèle par défaut du serveur. En mode test : un modèle, ou les deux.
+    const modeles: (string | undefined)[] = !modeTest
+      ? [undefined]
+      : choix === "les-deux"
+        ? ["claude-opus-5-5", "claude-sonnet-5-5"]
+        : [choix];
+    const bots = modeles.map((modele) => ({ id: nextId.current++, modele }));
     setLoading(true);
     setQuestion("");
     setMessages((prev) => [
       ...prev,
       { id: userId, role: "user", text: q, time: heure() },
-      { id: botId, role: "assistant", time: heure(), pending: true },
+      ...bots.map(
+        (b): Message => ({ id: b.id, role: "assistant", time: heure(), pending: true, modeleDemande: b.modele }),
+      ),
     ]);
     // La conversation précédente sert seulement à comprendre une question de suite (« et pour la femme ? »).
     const historique: { question: string; reponse: string }[] = [];
@@ -58,20 +82,24 @@ export default function Home() {
         historique.push({ question: a.text, reponse: b.reponse });
       }
     }
-    let update: Partial<Extract<Message, { role: "assistant" }>>;
-    try {
-      const res = await fetch("/api/ask", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: q, historique }),
-      });
-      const data = await res.json();
-      update = res.ok ? data : { erreur: data.erreur ?? "Une erreur est survenue." };
-    } catch {
-      update = { erreur: "Impossible de joindre le serveur." };
-    }
-    setMessages((prev) =>
-      prev.map((m) => (m.id === botId ? ({ ...m, ...update, pending: false, time: heure() } as Message) : m)),
+    await Promise.all(
+      bots.map(async (b) => {
+        let update: Partial<Extract<Message, { role: "assistant" }>>;
+        try {
+          const res = await fetch("/api/ask", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ question: q, historique, modele: b.modele }),
+          });
+          const data = await res.json();
+          update = res.ok ? data : { erreur: data.erreur ?? "Une erreur est survenue." };
+        } catch {
+          update = { erreur: "Impossible de joindre le serveur." };
+        }
+        setMessages((prev) =>
+          prev.map((m) => (m.id === b.id ? ({ ...m, ...update, pending: false, time: heure() } as Message) : m)),
+        );
+      }),
     );
     setLoading(false);
   }
@@ -91,6 +119,15 @@ export default function Home() {
           <div className="title">Questions sur l&apos;islam</div>
           <div className="status">Passerelle vers un savant · réponses tirées du livre</div>
         </div>
+        {modeTest && (
+          <select className="modele" value={choix} onChange={(e) => setChoix(e.target.value)} disabled={loading}>
+            {CHOIX_TEST.map((c) => (
+              <option key={c.valeur} value={c.valeur}>
+                {c.nom}
+              </option>
+            ))}
+          </select>
+        )}
         <button
           type="button"
           className="reset"
@@ -100,6 +137,16 @@ export default function Home() {
           Nouvelle conversation
         </button>
       </header>
+
+      {modeTest && (
+        <div className="testbar">
+          Mode test · coût total de cette conversation :{" "}
+          {messages
+            .reduce((t, m) => t + (m.role === "assistant" ? (m.mesure?.cout_dollars ?? 0) : 0), 0)
+            .toLocaleString("fr-FR", { maximumFractionDigits: 4 })}{" "}
+          $
+        </div>
+      )}
 
       <div className="thread">
         <div className="row bot">
@@ -150,6 +197,17 @@ export default function Home() {
                   <div className="scholar">
                     Pour apprendre ce sujet, ou pour votre situation personnelle, adressez-vous à un savant.
                   </div>
+                )}
+                {modeTest && m.mesure && (
+                  <div className="mesure">
+                    {m.mesure.nom} · {m.mesure.secondes.toLocaleString("fr-FR")} s
+                    {m.mesure.cout_dollars !== null &&
+                      ` · ${m.mesure.cout_dollars.toLocaleString("fr-FR", { maximumFractionDigits: 4 })} $`}
+                    {m.statut && ` · statut : ${m.statut}`}
+                  </div>
+                )}
+                {modeTest && m.pending && m.modeleDemande && (
+                  <div className="mesure">{CHOIX_TEST.find((c) => c.valeur === m.modeleDemande)?.nom}…</div>
                 )}
                 {!m.pending && <div className="time">{m.time}</div>}
               </div>
