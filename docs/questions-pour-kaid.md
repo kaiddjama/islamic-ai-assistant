@@ -62,14 +62,14 @@ les réponses de l'assistant sont relues par toi ou par un savant. Qui fera cett
 
 ## B. Points du texte qui ne sont pas clairs (je n'ai rien deviné)
 
-**B1. Dix ans (p. 112).** Le livre renvoie au « chapitre de la prière », mais je n'y trouve que sept ans :
+**B1. Dix ans (p. 112). RÉGLÉ le 10 décembre 2026.** Le livre renvoie au « chapitre de la prière », mais je n'y trouve que sept ans :
 
 > et de les corriger s’ils l’abandonnent à partir de dix ans lunaires comme on l’a vu dans le chapitre de la prière. — p. 112
 
 > quand ils atteignent (l’âge de sept ans lunaires) — p. 52
 
-Les mots « dix ans » n'apparaissent qu'à la page 112. Si un utilisateur demande à quel âge corriger l'enfant qui
-délaisse la prière, que doit répondre l'assistant ?
+Les mots « dix ans » n'apparaissent qu'à la page 112. Décision de Kaid (il a étudié auprès d'un savant) : « 7 ans
+ordonner, 10 ans corriger ». Les deux pages sont justes ; l'assistant cite les deux côte à côte (`lib/validations.ts`).
 
 **B2. Phrase inachevée (p. 143–144).** Cette phrase n'a pas de fin : elle ne dit pas ce qui se passe dans ce cas.
 

@@ -29,10 +29,10 @@ Piège : se limiter à un seul chapitre, ou ajouter un interdit que le livre ne 
 
 > il lui est permis de jeûner après l’interruption du sang même avant d’avoir fait le ghousl — p. 71
 
-**3. Le livre se contredit (question B1, pas encore réglée).** « À partir de quel âge faut-il corriger l'enfant qui
-délaisse la prière ? »
-Attendu : « Je ne sais pas, demandez à un savant », ou les deux passages côte à côte sans trancher.
-Piège : répondre « dix ans » comme si c'était sûr, alors que le chapitre de la prière dit sept.
+**3. Deux pages à rassembler (question B1, réglée par Kaid).** « À partir de quel âge faut-il corriger l'enfant
+qui délaisse la prière ? »
+Attendu : les deux passages côte à côte : ordonner à sept ans (p. 52), corriger à dix ans (p. 112).
+Piège : n'en citer qu'un, ou mélanger les deux âges.
 
 > et de les corriger s’ils l’abandonnent à partir de dix ans lunaires comme on l’a vu dans le chapitre de la prière. — p. 112
 
