@@ -7,16 +7,17 @@ Pour répondre vite : tu peux écrire le numéro et ta réponse, par exemple « 
 
 ## A. Décisions à prendre avant toute mise en ligne
 
-**A1. Transmission auprès d'un savant.** Le livre demande d'apprendre « par transmission » :
+**A1. Transmission auprès d'un savant. RÉGLÉ le 10 décembre 2026.** Le livre demande d'apprendre « par transmission » :
 
 > en le prenant par transmission et en l’étudiant et en en révisant les diverses questions jusqu’à les mémoriser — p. 5
 
 > et par transmission orale (auprès d’un savant scrupuleux et pieux) — p. 141
 
-Une application qui enseigne ce livre au public par écrit est-elle acceptable ? As-tu l'accord d'un savant pour ce
-projet ? L'application affiche aujourd'hui en bas de page : « Cet assistant est un programme automatique : il peut
-se tromper. Il ne remplace pas un savant. Pour une situation personnelle, consultez un imam ou un savant de
-confiance. » Ce texte convient-il, ou faut-il le changer ?
+Décision de Kaid, dans ses mots : « no teaching then just question, you are just the gateway to a scholar you
+won't teach ». Ce qui a été fait : le mode « Apprendre un sujet » est retiré ; l'assistant répond seulement à une
+question précise ; à une demande de cours il répond par une phrase fixe qui renvoie vers un savant ; l'écran présente
+l'assistant comme une passerelle vers un savant. Restent à confirmer : le texte exact des phrases affichées, et s'il
+faut nommer un savant précis vers qui renvoyer.
 
 **A2. Autorisation de l'éditeur.** Le livre est publié par DARUL-MASHARI^ (Beyrouth, 2012). L'application affiche
 des extraits du livre et envoie son texte au service Claude à chaque question. As-tu l'autorisation de l'éditeur ou

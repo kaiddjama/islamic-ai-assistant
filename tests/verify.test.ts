@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { selectPassages } from "../lib/search";
 import { parseFrontMatter, splitIntoPassages, type Passage } from "../lib/sources";
-import { JE_NE_SAIS_PAS, verifyAnswer } from "../lib/verify";
+import { JE_NE_SAIS_PAS, PAS_D_ENSEIGNEMENT, verifyAnswer } from "../lib/verify";
 
 // Textes neutres : les tests vérifient la mécanique, pas un contenu religieux.
 const source = { fichier: "test.md", titre: "Livre de test", auteur: "Auteur", reference: "Éd. 2020" };
@@ -75,6 +75,19 @@ describe("verifyAnswer", () => {
   it("renvoie la phrase prévue quand le modèle dit ne pas savoir", () => {
     const r = verifyAnswer({ statut: "inconnu", reponse: "", citations: [] }, passages, label);
     expect(r.reponse).toBe(JE_NE_SAIS_PAS);
+  });
+
+  it("ne donne jamais de leçon : une demande d'enseignement reçoit la phrase fixe, sans texte du modèle", () => {
+    const r = verifyAnswer(
+      {
+        statut: "enseignement",
+        reponse: "Voici un cours complet que le modèle aurait écrit…",
+        citations: [{ passage_id: "test#1", extrait: "La première règle du chapitre A dit ceci" }],
+      },
+      passages,
+      label,
+    );
+    expect(r).toEqual({ statut: "enseignement", reponse: PAS_D_ENSEIGNEMENT });
   });
 });
 

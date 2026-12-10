@@ -1,7 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
-import { MODE_INSTRUCTIONS, SYSTEM_PROMPT, type Mode } from "./prompt";
+import { QUESTION_INSTRUCTION, SYSTEM_PROMPT } from "./prompt";
 import { selectPassages } from "./search";
 import { loadPassages, passageLabel, type Passage } from "./sources";
 import { unknown, verifyAnswer, type VerifiedAnswer } from "./verify";
@@ -9,7 +9,7 @@ import { unknown, verifyAnswer, type VerifiedAnswer } from "./verify";
 const MODEL = process.env.CLAUDE_MODEL || "claude-opus-5-5";
 
 const AnswerSchema = z.object({
-  statut: z.enum(["repondu", "inconnu"]),
+  statut: z.enum(["repondu", "inconnu", "enseignement"]),
   reponse: z.string(),
   citations: z.array(z.object({ passage_id: z.string(), extrait: z.string() })),
 });
@@ -33,7 +33,7 @@ export function formatSources(passages: Passage[]): string {
   return `<sources>\n${blocks.join("\n")}\n</sources>`;
 }
 
-export async function answerQuestion(question: string, mode: Mode): Promise<VerifiedAnswer> {
+export async function answerQuestion(question: string): Promise<VerifiedAnswer> {
   const all = loadPassages();
   if (all.length === 0) return unknown("aucune source n'a encore été ajoutée");
 
@@ -55,7 +55,7 @@ export async function answerQuestion(question: string, mode: Mode): Promise<Veri
           { type: "text", text: formatSources(passages), cache_control: { type: "ephemeral" } },
           {
             type: "text",
-            text: `${MODE_INSTRUCTIONS[mode]}\n\n<question>\n${escapeXml(question)}\n</question>`,
+            text: `${QUESTION_INSTRUCTION}\n\n<question>\n${escapeXml(question)}\n</question>`,
           },
         ],
       },

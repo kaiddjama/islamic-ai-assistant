@@ -12,7 +12,8 @@ Comment lire ce document :
 ## Bilan à ce jour
 
 Je n'ai relevé **aucun acte de Kaid** qui contredise clairement un passage du livre.
-Deux points demandent une décision **avant la mise en ligne** (partie 1).
+Le point 1.1 a été réglé par Kaid le 10 décembre 2026. Le point 1.2 demande encore une décision **avant la mise en
+ligne**.
 
 ## 1. Deux points à trancher avant la mise en ligne
 
@@ -22,9 +23,8 @@ Deux points demandent une décision **avant la mise en ligne** (partie 1).
 
 > (qu’il apprenne) des connaissances de la religion ce dont il a besoin, afin qu’il sache (ce qui est licite et illicite) parmi les transactions, avant de s’y engager, et par transmission orale (auprès d’un savant scrupuleux et pieux) — p. 141
 
-Lien avec le projet : notre application fait apprendre ce livre au grand public par écrit, à travers une machine.
-Le livre, lui, demande de le prendre par transmission auprès d'un savant. Je ne sais pas si une application comme la
-nôtre est compatible avec ces passages. **Je ne tranche pas : c'est la question n° 1 pour Kaid.**
+Décision de Kaid (10 décembre 2026) : l'assistant n'enseigne pas, il répond seulement à des questions et sert de
+passerelle vers un savant. Le mode « Apprendre un sujet » a été retiré de l'application.
 
 ### 1.2 Répondre sur la religion sans connaissance
 

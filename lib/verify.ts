@@ -3,13 +3,21 @@ import { pagesForRange, type Passage } from "./sources";
 /** Réponse obligatoire quand aucune source ne couvre la question. */
 export const JE_NE_SAIS_PAS = "Je ne sais pas, demandez à un savant.";
 
+/**
+ * Réponse fixe quand on demande à l'assistant d'enseigner (cours, leçon, « apprends-moi »).
+ * Décision de Kaid (10 déc. 2026) : l'assistant n'enseigne pas, il répond seulement à des questions
+ * et renvoie vers un savant.
+ */
+export const PAS_D_ENSEIGNEMENT =
+  "Cet assistant n'enseigne pas. Posez une question précise, ou adressez-vous à un savant pour apprendre ce sujet.";
+
 export interface Citation {
   passage_id: string;
   extrait: string;
 }
 
 export interface ModelAnswer {
-  statut: "repondu" | "inconnu";
+  statut: "repondu" | "inconnu" | "enseignement";
   reponse: string;
   citations: Citation[];
 }
@@ -21,7 +29,8 @@ export interface VerifiedCitation extends Citation {
 
 export type VerifiedAnswer =
   | { statut: "repondu"; reponse: string; citations: VerifiedCitation[] }
-  | { statut: "inconnu"; reponse: string; raison: string };
+  | { statut: "inconnu"; reponse: string; raison: string }
+  | { statut: "enseignement"; reponse: string };
 
 const MIN_EXTRAIT_CHARS = 15;
 
@@ -67,6 +76,8 @@ export function verifyAnswer(
   labelOf: (p: Passage) => string,
 ): VerifiedAnswer {
   if (!answer) return unknown("réponse illisible");
+  // Demande de cours ou de leçon : jamais de texte libre du modèle, seulement la phrase fixe.
+  if (answer.statut === "enseignement") return { statut: "enseignement", reponse: PAS_D_ENSEIGNEMENT };
   if (answer.statut !== "repondu") return unknown("le modèle n'a pas trouvé de source");
   if (!answer.reponse?.trim()) return unknown("réponse vide");
   if (!answer.citations?.length) return unknown("aucune citation");

@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { answerQuestion } from "@/lib/answer";
-import { MODE_INSTRUCTIONS, type Mode } from "@/lib/prompt";
 import { JE_NE_SAIS_PAS } from "@/lib/verify";
 
 export const runtime = "nodejs";
@@ -16,7 +15,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ erreur: "Requête invalide." }, { status: 400 });
   }
 
-  const { question, mode } = (body ?? {}) as { question?: unknown; mode?: unknown };
+  const { question } = (body ?? {}) as { question?: unknown };
   if (typeof question !== "string" || !question.trim()) {
     return NextResponse.json({ erreur: "Merci d'écrire une question." }, { status: 400 });
   }
@@ -26,10 +25,9 @@ export async function POST(req: Request) {
       { status: 400 },
     );
   }
-  const safeMode: Mode = typeof mode === "string" && mode in MODE_INSTRUCTIONS ? (mode as Mode) : "question";
 
   try {
-    const result = await answerQuestion(question.trim(), safeMode);
+    const result = await answerQuestion(question.trim());
     if (result.statut === "inconnu") {
       // La raison technique est gardée dans les journaux du serveur, pas montrée au public.
       console.info("[inconnu]", result.raison);

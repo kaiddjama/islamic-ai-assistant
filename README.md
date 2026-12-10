@@ -1,8 +1,11 @@
 # Assistant IA — Questions sur l'islam
 
-Application web en français qui répond aux questions sur l'islam et propose de petites leçons,
+Application web en français qui répond à des questions précises sur l'islam,
 **uniquement à partir des sources fournies** dans le dossier `sources/`. École de référence : shafi'ite.
 Public : grand public.
+
+**L'assistant n'enseigne pas** (décision de Kaid, 10 décembre 2026) : pas de cours, pas de leçon. C'est une
+passerelle vers un savant. À une demande d'enseignement, il répond par une phrase fixe qui renvoie vers un savant.
 
 Si aucune source ne couvre une question, la réponse est toujours :
 **« Je ne sais pas, demandez à un savant. »**
@@ -55,7 +58,7 @@ npm run dev                  # http://localhost:3000
 ## Organisation du code
 
 ```
-app/page.tsx          Interface (question / apprendre un sujet)
+app/page.tsx          Interface (une seule chose : poser une question ; l'assistant n'enseigne pas)
 app/api/ask/route.ts  Point d'entrée serveur appelé par l'interface
 lib/prompt.ts         Règles données à Claude
 lib/sources.ts        Lecture et découpage des sources
