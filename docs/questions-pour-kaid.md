@@ -51,11 +51,12 @@ Sous chaque citation, l'application affiche aujourd'hui le titre, la Section com
 page. Décision de Kaid : « Version courte ». Sous chaque citation : « Al Qawlou l-Jaliyy, éd. 2012 — Chapitre … — p. N »,
 sans le nom de la Section.
 
-**A5. Texte arabe.** Les passages en écriture arabe (versets, hadiths, noms) n'ont pas pu être lus de façon sûre
+**A5. Texte arabe. RÉGLÉ le 10 décembre 2026.** Les passages en écriture arabe (versets, hadiths, noms) n'ont pas pu être lus de façon sûre
 dans le PDF (les polices arabes du fichier ne donnent pas les vraies lettres). Je les ai remplacés par la marque
 `[arabe]` et j'ai gardé la transcription en lettres latines et la traduction française du livre. Trois choix :
 (a) rester ainsi ; (b) tu me fournis le texte du livre dans un fichier où l'arabe est lisible (Word par exemple) ;
 (c) on laisse l'arabe de côté définitivement. Je ne recopie pas l'arabe « de mémoire » : ce serait inventer.
+Décision de Kaid : (a), garder la marque `[arabe]`, la transcription latine et le français du livre.
 
 **A6. Images, sons, questions des utilisateurs.** Par précaution, l'application n'a aucune image d'être vivant,
 aucun son, et ne garde pas les questions des utilisateurs (détail et passages dans `regles-de-conduite.md`,
