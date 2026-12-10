@@ -1,0 +1,95 @@
+import { describe, expect, it } from "vitest";
+import { selectPassages } from "../lib/search";
+import { parseFrontMatter, splitIntoPassages, type Passage } from "../lib/sources";
+import { JE_NE_SAIS_PAS, verifyAnswer } from "../lib/verify";
+
+// Textes neutres : les tests vérifient la mécanique, pas un contenu religieux.
+const source = { fichier: "test.md", titre: "Livre de test", auteur: "Auteur", reference: "Éd. 2020" };
+const passages: Passage[] = [
+  { id: "test#1", source, section: "Chapitre A", texte: "La première règle du chapitre A dit ceci, très clairement." },
+  { id: "test#2", source, section: "Chapitre B", texte: "Le chapitre B parle d'un autre sujet entièrement différent." },
+];
+const label = (p: Passage) => `${p.source.titre} — ${p.section}`;
+
+describe("verifyAnswer", () => {
+  it("accepte une réponse dont les extraits existent mot pour mot", () => {
+    const r = verifyAnswer(
+      {
+        statut: "repondu",
+        reponse: "Réponse.",
+        citations: [{ passage_id: "test#1", extrait: "La première règle du chapitre A dit ceci" }],
+      },
+      passages,
+      label,
+    );
+    expect(r.statut).toBe("repondu");
+  });
+
+  it("tolère les différences d'espaces, de majuscules et d'apostrophes", () => {
+    const r = verifyAnswer(
+      { statut: "repondu", reponse: "R.", citations: [{ passage_id: "test#2", extrait: "parle d’un  AUTRE sujet" }] },
+      passages,
+      label,
+    );
+    expect(r.statut).toBe("repondu");
+  });
+
+  it("rejette un extrait inventé", () => {
+    const r = verifyAnswer(
+      { statut: "repondu", reponse: "R.", citations: [{ passage_id: "test#1", extrait: "une phrase qui n'existe pas" }] },
+      passages,
+      label,
+    );
+    expect(r).toMatchObject({ statut: "inconnu", reponse: JE_NE_SAIS_PAS });
+  });
+
+  it("rejette un identifiant de passage inconnu", () => {
+    const r = verifyAnswer(
+      { statut: "repondu", reponse: "R.", citations: [{ passage_id: "test#9", extrait: "La première règle du chapitre A" }] },
+      passages,
+      label,
+    );
+    expect(r.statut).toBe("inconnu");
+  });
+
+  it("rejette une réponse sans citation", () => {
+    expect(verifyAnswer({ statut: "repondu", reponse: "R.", citations: [] }, passages, label).statut).toBe("inconnu");
+  });
+
+  it("rejette si une seule des citations est fausse", () => {
+    const r = verifyAnswer(
+      {
+        statut: "repondu",
+        reponse: "R.",
+        citations: [
+          { passage_id: "test#1", extrait: "La première règle du chapitre A" },
+          { passage_id: "test#2", extrait: "phrase inventée de toutes pièces" },
+        ],
+      },
+      passages,
+      label,
+    );
+    expect(r.statut).toBe("inconnu");
+  });
+
+  it("renvoie la phrase prévue quand le modèle dit ne pas savoir", () => {
+    const r = verifyAnswer({ statut: "inconnu", reponse: "", citations: [] }, passages, label);
+    expect(r.reponse).toBe(JE_NE_SAIS_PAS);
+  });
+});
+
+describe("sources", () => {
+  it("lit l'en-tête et découpe par sections", () => {
+    const { meta, body } = parseFrontMatter("---\ntitre: T\nauteur: A\n---\n## S1\n\nTexte un.\n\n## S2\n\nTexte deux.\n");
+    expect(meta).toEqual({ titre: "T", auteur: "A" });
+    const ps = splitIntoPassages(body, { fichier: "x.md", titre: "T" }, "x");
+    expect(ps.map((p) => [p.id, p.section, p.texte])).toEqual([
+      ["x#1", "S1", "Texte un."],
+      ["x#2", "S2", "Texte deux."],
+    ]);
+  });
+
+  it("envoie toutes les sources quand elles sont petites", () => {
+    expect(selectPassages("n'importe quoi", passages)).toHaveLength(2);
+  });
+});

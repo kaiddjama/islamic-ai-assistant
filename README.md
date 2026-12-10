@@ -1,0 +1,67 @@
+# Assistant IA — Questions sur l'islam
+
+Application web en français qui répond aux questions sur l'islam et propose de petites leçons,
+**uniquement à partir des sources fournies** dans le dossier `sources/`. École de référence : shafi'ite.
+Public : grand public.
+
+Si aucune source ne couvre une question, la réponse est toujours :
+**« Je ne sais pas, demandez à un savant. »**
+
+## Comment ça marche (en simple)
+
+1. **Les sources** : chaque livre ou document est un fichier texte dans `sources/`
+   (le format est expliqué dans `sources/README.md`). Le programme les découpe en petits passages numérotés.
+2. **La recherche** : quand quelqu'un pose une question, on choisit les passages à montrer à Claude.
+   Tant que les sources ne sont pas trop grandes (environ 150 000 « tokens », soit plusieurs livres),
+   on les envoie **toutes**, ce qui est le plus fiable. Au-delà, on garde les passages les plus proches de la question.
+3. **La réponse** : Claude (modèle `claude-opus-5-5`) reçoit des règles strictes : ne rien inventer,
+   ne pas interpréter, citer chaque affirmation, et répondre « Je ne sais pas » au moindre doute.
+4. **Le contrôle** : avant d'afficher la réponse, le programme vérifie que **chaque phrase citée existe
+   mot pour mot** dans les sources. Si une seule citation est fausse, toute la réponse est remplacée par
+   « Je ne sais pas, demandez à un savant. »
+5. **L'affichage** : la réponse est montrée avec, en dessous, chaque extrait cité et sa référence exacte
+   (livre, auteur, chapitre, édition).
+
+## Limite honnête
+
+Le contrôle automatique prouve que les **extraits cités** sont réels. Il ne peut pas prouver à 100 %
+que la **phrase de résumé** écrite par l'IA les reflète parfaitement. C'est pour ça que les extraits
+sont toujours affichés à côté, et qu'il faut tester l'assistant avec des questions préparées avant
+de l'ouvrir au public.
+
+## Lancer en local
+
+```bash
+npm install
+cp .env.example .env.local   # puis coller la clé API Anthropic dans .env.local
+npm run dev                  # http://localhost:3000
+```
+
+## Commandes utiles
+
+| Commande | Rôle |
+|---|---|
+| `npm run dev` | Lance l'application en local |
+| `npm test` | Vérifie le garde-fou (citations inventées rejetées, etc.) |
+| `npm run check-sources` | Compte les sources et signale les en-têtes manquants |
+| `npm run build` | Prépare la version de production (ce que fait Vercel) |
+
+## Mise en ligne sur Vercel
+
+1. Importer ce dépôt GitHub dans Vercel (vercel.com → « Add New Project »).
+2. Dans *Settings → Environment Variables*, ajouter `ANTHROPIC_API_KEY` (et éventuellement `CLAUDE_MODEL`).
+3. Déployer. Chaque modification poussée sur GitHub redéploie automatiquement.
+
+## Organisation du code
+
+```
+app/page.tsx          Interface (question / apprendre un sujet)
+app/api/ask/route.ts  Point d'entrée serveur appelé par l'interface
+lib/prompt.ts         Règles données à Claude
+lib/sources.ts        Lecture et découpage des sources
+lib/search.ts         Choix des passages envoyés à Claude
+lib/answer.ts         Appel à Claude
+lib/verify.ts         Vérification des citations (le garde-fou)
+sources/              Les ressources fournies (vide pour l'instant)
+tests/                Tests automatiques
+```
