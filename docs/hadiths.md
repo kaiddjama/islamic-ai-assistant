@@ -1,6 +1,6 @@
 # Hadiths cités dans Al Qawlou l-Jaliyy — à valider par Kaid
 
-Statut : **EN ATTENTE DE VALIDATION PAR KAID**. L'application n'utilise pas encore ce texte arabe.
+Statut : **réponses de Kaid reçues le 10/12/2026** (voir les questions en bas). L'application montre l'arabe en image du livre ; les références de versets viennent de `sources/al-qawlou-l-jaliyy.references.json`.
 
 Règle suivie (Kaid, 10/12/2026) : même formulation que le livre, dans le recueil que le livre nomme.
 Source consultée : sunnah.com (10/12/2026). L'arabe du livre a été lu sur l'image de la page

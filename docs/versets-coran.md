@@ -1,6 +1,6 @@
 # Versets du Qour'an cités dans Al Qawlou l-Jaliyy — à valider par Kaid
 
-Statut : **EN ATTENTE DE VALIDATION PAR KAID**. L'application n'utilise pas encore ce texte arabe.
+Statut : **réponses de Kaid reçues le 10/12/2026** (voir les questions en bas). L'application montre l'arabe en image du livre ; les références de versets viennent de `sources/al-qawlou-l-jaliyy.references.json`.
 
 ## Comment les versets ont été identifiés (sans deviner)
 
